@@ -201,7 +201,7 @@ html.intro-active { overflow: hidden; }
   justify-content: space-between;
   align-items: flex-start;
   width: 100%;
-  height: calc(73 * var(--u));
+  height: calc(90 * var(--u));
   padding: calc(13 * var(--u)) calc(100 * var(--u) + var(--gutter)) 0 calc(98 * var(--u) + var(--gutter));
   background-color: rgba(53, 40, 32, 0);
   color: var(--blanc);
@@ -217,8 +217,8 @@ html.intro-active { overflow: hidden; }
 .hero__logo {
   position: relative;
   display: block;
-  width: calc(246 * var(--u));
-  margin: 0 0 0 calc(-25 * var(--u));
+  width: calc(355.5 * var(--u));
+  margin: calc(-8 * var(--u)) 0 0 calc(-36 * var(--u));
 }
 .hero__logo img {
   width: 100%;
@@ -231,10 +231,10 @@ html.intro-active { overflow: hidden; }
 
 .hero__nav {
   display: flex;
-  gap: calc(48 * var(--u));
-  padding-top: calc(19.5 * var(--u));
+  gap: calc(61 * var(--u));
+  padding-top: calc(20.5 * var(--u));
   font-weight: 700;
-  font-size: calc(12 * var(--u));
+  font-size: calc(17.2 * var(--u));
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }

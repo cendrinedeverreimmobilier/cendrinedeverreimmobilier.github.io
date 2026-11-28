@@ -10,7 +10,7 @@
 
 /* Pas de grande photo en haut : on laisse la place au header fixe
    (73 px) + 75 px de blanc, comme sur la maquette */
-.page-acheter main { padding-top: calc(148 * var(--u)); }
+.page-acheter main { padding-top: calc(165 * var(--u)); }
 
 
 /* ---------- 1. FORMULAIRE ---------- */
