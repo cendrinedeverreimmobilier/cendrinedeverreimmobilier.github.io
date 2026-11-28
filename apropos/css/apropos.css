@@ -145,9 +145,7 @@
     margin: calc(-282 * var(--m)) 0 0 calc(-100 * var(--m));
     clip-path: none;           /* le cadre, ici, c'est le bloc qui entoure la photo */
     object-fit: fill;
-    transform-origin: calc(850 * var(--m)) calc(668 * var(--m));
-    transform: scale(var(--z, 1));
-    transition: none;
+    transform: none;
   }
 
   /* ---------- nom et texte ---------- */

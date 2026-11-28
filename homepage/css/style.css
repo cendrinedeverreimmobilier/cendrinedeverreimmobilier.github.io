@@ -1145,10 +1145,7 @@ html.intro-active { overflow: hidden; }
     height: calc(1147.5 * var(--m));
     margin: calc(-184 * var(--m)) calc(-73 * var(--m)) calc(-44.5 * var(--m)) calc(-51 * var(--m));
     object-fit: cover;
-    /* dézoom au défilement (--z) autour du centre du cadre ; le cadre visible, lui, ne bouge pas */
-    transform-origin: calc(344.5 * var(--m)) calc(643.5 * var(--m));
-    transform: scale(var(--z, 1));
-    clip-path: inset(calc((643.5 - 459.5 / var(--z, 1)) * var(--m)) calc((366.5 - 293.5 / var(--z, 1)) * var(--m)) calc((504 - 459.5 / var(--z, 1)) * var(--m)) calc((344.5 - 293.5 / var(--z, 1)) * var(--m)));
+    clip-path: inset(calc(184 * var(--m)) calc(73 * var(--m)) calc(44.5 * var(--m)) calc(51 * var(--m)));   /* seul le cadre est visible */
   }
   .about__content {
     flex: none;
@@ -1242,7 +1239,7 @@ html.intro-active { overflow: hidden; }
   }
 
   /* ---------- citation sur fond brun ---------- */
-  .network { height: auto; min-height: calc(605 * var(--m)); padding: calc(140 * var(--m)) 0 0; }
+  .network { height: auto; min-height: calc(605 * var(--m)); padding: calc(160 * var(--m)) 0 0; }
   .network__quote { padding: 0; font-weight: 400; font-size: var(--corps); line-height: var(--interligne); white-space: nowrap; }
   .network__quote .guillemet {
     position: absolute;
@@ -1253,13 +1250,13 @@ html.intro-active { overflow: hidden; }
     font-size: calc(138 * var(--m));
     line-height: 1;
   }
-  .network__quote .guillemet--open  { left: calc(237 * var(--m)); top: calc(98 * var(--m)); transform: none; }
-  .network__quote .guillemet--close { left: calc(1239 * var(--m)); top: calc(99 * var(--m)); transform: none; }
+  .network__quote .guillemet--open  { left: calc(200 * var(--m)); top: calc(117 * var(--m)); transform: none; }
+  .network__quote .guillemet--close { left: calc(1243 * var(--m)); top: calc(117 * var(--m)); transform: none; }
   .network__signature {
     position: absolute;
     right: auto;
-    left: calc(619 * var(--m));
-    top: calc(441 * var(--m));
+    left: calc(613 * var(--m));
+    top: calc(444 * var(--m));
     margin: 0;
     width: calc(280 * var(--m));
     height: calc(82 * var(--m));
@@ -1432,11 +1429,4 @@ html.intro-active { overflow: hidden; }
   .values__track { animation: none; }
   .values { overflow-x: auto; }
   .switch__thumb, .switch__option, .hero__nav, .review::before { transition: none; }
-}
-
-/* ---------- dézoom des photos au défilement (variable --z réglée par js/zoom.js) ---------- */
-@media (max-width: 820px) {
-  html [data-zoom][data-zoom]::before { transform: scale(var(--z, 1)); transition: none; }
-  html [data-zoom] .annonce__photo { transform: scale(var(--z, 1)); transition: none; }
-  .hero, .contact__photo, .band { overflow: hidden; }
 }
