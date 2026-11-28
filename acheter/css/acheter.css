@@ -381,16 +381,16 @@
   .page-acheter .band::before { background-size: cover; background-position: center 60%; }
 
   /* espacements des rubriques communes : mêmes valeurs que sur la maquette mobile */
-  .page-acheter .values { height: auto; padding-top: calc(53 * var(--m)); }
-  .page-acheter .marquee { height: calc(165 * var(--m)); }
-  .page-acheter .partners { margin: calc(59 * var(--m)) 0 calc(77 * var(--m)); }
-  .page-acheter .reviews { margin: calc(60 * var(--m)) 0 calc(69 * var(--m)); }
-  .page-acheter .footer { height: calc(707 * var(--m)); }
+  .page-acheter .values { height: auto; padding-top: calc(81 * var(--m)); }
+  .page-acheter .marquee { height: calc(249 * var(--m)); }
+  .page-acheter .partners { margin: var(--espace) 0; }
+  .page-acheter .reviews { margin: 0 0 var(--espace); }
+  .page-acheter .footer { height: calc(739 * var(--m)); }
   .page-acheter .contact__title { font-size: calc(61.8 * var(--m)); }
 
   /* maquette mobile V3 : de l'air entre le formulaire et « À l'affiche », puis la photo suit de près */
-  .page-acheter .annonces { margin-top: calc(74 * var(--m)); }
-  .page-acheter .faq { margin-top: calc(8 * var(--m)); }
+  .page-acheter .annonces { margin-top: var(--espace); }
+  .page-acheter .faq { margin: 0; }
 
   /* sélecteur Vendre / Acheter : photo de la même hauteur que sur l'accueil,
      pour que le bouton soit exactement à la même place ; le titre est descendu

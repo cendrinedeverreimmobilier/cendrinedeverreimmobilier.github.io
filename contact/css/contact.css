@@ -104,10 +104,12 @@
   .page-contact .faq__photo::before { background-size: cover; background-position: center 79%; }
 
   /* espacements des rubriques communes : mêmes valeurs que sur la maquette mobile */
-  .page-contact .values { height: auto; padding-top: calc(53 * var(--m)); }
-  .page-contact .marquee { height: calc(165 * var(--m)); }
-  .page-contact .partners { margin: calc(59 * var(--m)) 0 calc(77 * var(--m)); }
-  .page-contact .reviews { margin: calc(60 * var(--m)) 0 calc(69 * var(--m)); }
-  .page-contact .footer { height: calc(707 * var(--m)); }
+  .page-contact .values { height: auto; padding-top: calc(81 * var(--m)); }
+  .page-contact .marquee { height: calc(249 * var(--m)); }
+  .page-contact .partners { margin: var(--espace) 0; }
+  .page-contact .reviews { margin: var(--espace) 0; }
+  /* sous la FAQ, le bandeau d'icônes a déjà sa propre marge blanche */
+  .page-contact .faq { margin-bottom: 0; }
+  .page-contact .footer { height: calc(739 * var(--m)); }
   .page-contact .contact__title { font-size: calc(61.8 * var(--m)); }
 }

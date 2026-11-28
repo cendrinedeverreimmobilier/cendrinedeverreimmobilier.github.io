@@ -4,7 +4,8 @@
    votre projet » (Acheter). Au clic, le bloc brun glisse vers l'option
    choisie, puis on va sur la page correspondante (le lien est écrit dans
    le HTML). Au départ, le bloc est sur l'option indiquée par la page
-   (classe "is-second" dans le HTML = Acheter).
+   (classe "is-second" dans le HTML = Acheter). Sur l'accueil (classe
+   "switch--idle"), aucun bouton n'est sélectionné avant d'être touché.
    ===================================================================== */
 (function () {
   var box = document.querySelector('.switch');
@@ -12,9 +13,11 @@
   var options = box.querySelectorAll('.switch__option');
   var DUREE = 450;   // durée du glissement (ms), identique à celle du CSS
   var timer = null;
-  var initial = box.classList.contains('is-second') ? 1 : 0;
+  var idle = box.classList.contains('switch--idle');   // accueil : aucun choix au départ
+  var initial = idle ? -1 : (box.classList.contains('is-second') ? 1 : 0);
 
   function select(i) {
+    box.classList.toggle('switch--idle', i < 0);
     box.classList.toggle('is-second', i === 1);
     for (var j = 0; j < options.length; j++) options[j].classList.toggle('is-active', j === i);
   }

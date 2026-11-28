@@ -140,7 +140,7 @@
   .page-apropos .hero__bar:not(.is-away) .hero__nav { top: calc(166 * var(--m)); }
 
   /* ---------- photo pleine largeur ---------- */
-  .about--page { position: relative; flex-direction: column; align-items: stretch; padding: 0 0 calc(72 * var(--m)); }
+  .about--page { position: relative; flex-direction: column; align-items: stretch; padding: 0 0 var(--espace); }
   .about--page .about__photo-wrap { width: 100%; height: calc(773 * var(--m)); }
   .about--page .about__photo {
     width: calc(1624 * var(--m));
@@ -161,13 +161,13 @@
     margin-top: calc(67 * var(--m));
     transform: none;
     padding: 0 calc(110 * var(--m));
-    font-size: calc(33 * var(--m));
-    line-height: calc(40 * var(--m));
+    font-size: var(--corps);
+    line-height: var(--interligne);
     white-space: normal;
     text-wrap: pretty;
   }
   .about--page .about__text--mobile br { display: none; }
-  .about--page .about__text--mobile p + p { margin-top: calc(40 * var(--m)); }
+  .about--page .about__text--mobile p + p { margin-top: var(--interligne); }
 
   /* ---------- bouton blanc à cheval sur le bas de la photo ---------- */
   .about--page .about__cta {
@@ -184,7 +184,7 @@
     background: var(--blanc);
     box-shadow: 0 calc(8 * var(--m)) calc(26 * var(--m)) rgba(0, 0, 0, 0.14);
     color: var(--brun);
-    font-size: calc(27.5 * var(--m));
+    font-size: calc(33 * var(--m));
   }
 
   /* ---------- rubriques communes ---------- */
@@ -192,11 +192,11 @@
   .band::before { background-size: cover; background-position: center; transform: none; }
   .band__text { margin: 0; font-size: calc(62.2 * var(--m)); line-height: calc(76 * var(--m)); white-space: nowrap; }
   .page-apropos .reviews__photo::before { background-size: cover; background-position: center 40%; }
-  .page-apropos .values { height: auto; padding-top: calc(53 * var(--m)); }
-  .page-apropos .marquee { height: calc(165 * var(--m)); }
-  .page-apropos .partners { margin: calc(59 * var(--m)) 0 calc(77 * var(--m)); }
-  .page-apropos .reviews { margin: calc(60 * var(--m)) 0 calc(69 * var(--m)); }
-  .page-apropos .footer { height: calc(707 * var(--m)); }
+  .page-apropos .values { height: auto; padding-top: calc(81 * var(--m)); }
+  .page-apropos .marquee { height: calc(249 * var(--m)); }
+  .page-apropos .partners { margin: 0 0 var(--espace); }
+  .page-apropos .reviews { margin: 0 0 var(--espace); }
+  .page-apropos .footer { height: calc(739 * var(--m)); }
 
   /* ---------- ordre des rubriques : la maquette montre présentation,
      « À l'affiche » puis la citation ; la suite reprend l'ordre de l'accueil mobile ---------- */
