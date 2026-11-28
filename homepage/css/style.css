@@ -686,6 +686,9 @@ html.intro-active { overflow: hidden; }
   justify-items: center;
   align-items: center;
 }
+/* cases ajoutées par js/partners.js pour le défilement mobile : invisibles sur ordinateur */
+.partners__track, .partners__item { display: contents; }
+.partners__item--copy { display: none; }
 /* chaque logo a sa largeur (--logo, en px de la maquette) pour un ensemble équilibré */
 .partners__logos img {
   width: calc(var(--logo) * var(--u));
@@ -1321,13 +1324,58 @@ html.intro-active { overflow: hidden; }
     white-space: nowrap;
   }
 
-  /* ---------- partenaires : d'un bord à l'autre ---------- */
-  .partners { height: auto; min-height: calc(494 * var(--m)); margin: var(--espace) 0; border-width: 1px 0; }
-  .partners__intro { width: calc(741 * var(--m)); padding: calc(62 * var(--m)) 0 calc(60 * var(--m)) calc(65 * var(--m)); }
-  .partners__title { color: var(--noir); font-size: calc(62 * var(--m)); line-height: calc(65 * var(--m)); }
-  .partners__text { width: calc(650 * var(--m)); margin-top: calc(36 * var(--m)); color: var(--gris-mobile); font-size: var(--corps); line-height: var(--interligne); }
-  .partners__logos { grid-template-columns: repeat(3, calc(226 * var(--m))); grid-auto-rows: calc(205 * var(--m)); justify-content: start; align-content: start; padding: calc(42 * var(--m)) 0 0 calc(17 * var(--m)); }
-  .partners__logos img { width: calc(var(--logo) * 0.78 * var(--m)); }
+  /* ---------- partenaires : bandeau titre, logos qui défilent, texte encadré ---------- */
+  .partners { flex-direction: column; height: auto; margin: var(--espace) 0; border: 0; }
+  .partners__intro { display: contents; }
+  .partners__title {
+    order: 1;
+    height: calc(112 * var(--m));
+    background: #ededed;
+    color: var(--brun);
+    font-size: calc(47 * var(--m));
+    font-weight: 400;
+    line-height: calc(112 * var(--m));
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .partners__title br { display: none; }
+  .partners__logos { order: 2; display: block; flex: none; justify-items: normal; justify-content: normal;   /* sans le centrage ordinateur, qui décalerait la piste */ margin: calc(86 * var(--m)) 0 calc(109 * var(--m)); overflow: hidden; }
+  .partners__track {
+    display: flex;
+    width: max-content;
+    animation: defilement 40s linear infinite;   /* durée ajustée par js/partners.js */
+    will-change: transform;
+  }
+  .partners__item, .partners__item--copy {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: calc(330 * var(--m));
+    height: calc(132 * var(--m));
+    box-shadow: inset -1px 0 0 #cfcfcf;          /* trait fin entre deux logos */
+  }
+  .partners__logos img { width: calc(var(--logo) * 1.12 * var(--m)); }
+  .partners__text {
+    order: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: calc(1200 * var(--m));
+    height: calc(232 * var(--m));
+    margin: 0 auto;
+    padding: 0;
+    border: 1px solid var(--brun);
+    color: var(--gris-mobile);
+    font-size: var(--corps);
+    line-height: var(--interligne);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .partners__text span { display: block; }
 
   /* ---------- avis : photo à gauche ; titre, étoiles, témoignage puis prénom ---------- */
   .reviews { flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start; margin: 0 0 var(--espace); }
@@ -1426,7 +1474,7 @@ html.intro-active { overflow: hidden; }
 }
 
 @media (max-width: 820px) and (prefers-reduced-motion: reduce) {
-  .values__track { animation: none; }
-  .values { overflow-x: auto; }
+  .values__track, .partners__track { animation: none; }
+  .values, .partners__logos { overflow-x: auto; }
   .switch__thumb, .switch__option, .hero__nav, .review::before { transition: none; }
 }
