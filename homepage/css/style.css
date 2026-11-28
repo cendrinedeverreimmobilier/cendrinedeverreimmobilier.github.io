@@ -1428,17 +1428,18 @@ html.intro-active { overflow: hidden; }
     margin: calc(177 * var(--m)) 0 0 calc(200 * var(--m));
     transform: none;
   }
-  .footer__cols { margin: calc(53 * var(--m)) 0 0 calc(180 * var(--m)); }
-  .footer__col { width: calc(384 * var(--m)); }
-  .footer__col:nth-child(2) { width: calc(380 * var(--m)); }
+  .footer__cols { margin: calc(32.5 * var(--m)) 0 0 calc(310 * var(--m)); }
+  .footer__col { width: calc(295 * var(--m)); }
+  .footer__col:nth-child(2) { width: calc(291 * var(--m)); }
   .footer__col:last-child { width: auto; }
-  .footer h3 { font-size: calc(25 * var(--m)); line-height: calc(35 * var(--m)); }
+  .footer h3 { font-size: calc(30.8 * var(--m)); line-height: calc(40 * var(--m)); }
   .footer ul { margin-top: calc(3 * var(--m)); }
-  .footer li, .footer address { font-size: calc(23.3 * var(--m)); line-height: calc(33.5 * var(--m)); }
+  .footer li, .footer address { font-size: calc(28.4 * var(--m)); line-height: calc(40.5 * var(--m)); }
   .footer address { margin-top: calc(3 * var(--m)); white-space: nowrap; }
-  .footer__legal { bottom: calc(260 * var(--m)); font-size: calc(15.3 * var(--m)); letter-spacing: 0.06em; }
+  .footer__copy { font-size: 1.55em; }
+  .footer__legal { bottom: calc(258 * var(--m)); font-size: calc(18.4 * var(--m)); letter-spacing: 0.06em; }
   /* mobile : centré sous la ligne des droits réservés (zone tactile agrandie) */
-  .footer__mentions { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(190 * var(--m)); padding: 6px 12px; line-height: 1.2; white-space: nowrap; font-size: calc(20 * var(--m)); }
+  .footer__mentions { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(125 * var(--m)); padding: 6px 12px; line-height: 1.2; white-space: nowrap; font-size: calc(24 * var(--m)); }
 
   /* bulle « Appeler / SMS » : gardée assez grande pour le doigt */
   .phone__menu { min-width: 0; }
