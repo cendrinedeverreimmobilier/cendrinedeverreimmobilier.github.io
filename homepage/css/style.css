@@ -78,8 +78,6 @@ h1, h2, p, blockquote { margin: 0; font-weight: 400; }
 .value--copy { display: none; }
 .br-m { display: none; }
 .sans-coupure { white-space: nowrap; }   /* « Saint-Léonard » ne se coupe pas */
-/* sur ordinateur, seules les maquettes de l'accueil ont le guillemet ouvrant */
-.page-apropos .network__quote .guillemet--open, .page-contact .network__quote .guillemet--open, .page-acheter .network__quote .guillemet--open { display: none; }
 
 
 /* ---------- 3b. PAGE D'INTRO ---------- */
@@ -986,7 +984,6 @@ html.intro-active { overflow: hidden; }
 
   .only-desktop, .only-desktop-block { display: none; }
   .only-mobile { display: inline; }
-  .page-apropos .network__quote .guillemet--open, .page-contact .network__quote .guillemet--open, .page-acheter .network__quote .guillemet--open { display: inline-block; }
 
   /* ---------- en-tête : blanc, logo noir, bouton « = » ---------- */
   .hero__bar {
