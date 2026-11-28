@@ -1138,12 +1138,12 @@ html.intro-active { overflow: hidden; }
   .about__text.about__text--mobile {
     display: block;
     width: auto;
-    margin-top: calc(60 * var(--m));
-    font-size: var(--corps);
-    line-height: var(--interligne);
+    margin-top: calc(66 * var(--m));
+    font-size: calc(45.4 * var(--m));
+    line-height: calc(53.6 * var(--m));
     white-space: nowrap; color: var(--noir);
   }
-  .about__text--mobile p + p { margin-top: var(--interligne); }
+  .about__text--mobile p + p { margin-top: calc(53.6 * var(--m)); }
   .about__buttons { display: none; }
   .about__more {
     display: flex;
@@ -1152,7 +1152,7 @@ html.intro-active { overflow: hidden; }
     gap: calc(26 * var(--m));
     width: calc(540 * var(--m));
     height: calc(81 * var(--m));
-    margin-top: calc(60 * var(--m));
+    margin-top: calc(61 * var(--m));
     border-radius: calc(18 * var(--m));
     background: var(--brun);
     color: var(--blanc);
@@ -1225,8 +1225,8 @@ html.intro-active { overflow: hidden; }
     font-size: calc(138 * var(--m));
     line-height: 1;
   }
-  .network__quote .guillemet--open  { left: calc(324 * var(--m)); top: calc(57 * var(--m)); transform: none; }
-  .network__quote .guillemet--close { left: calc(1153 * var(--m)); top: calc(404 * var(--m)); transform: none; }
+  .network__quote .guillemet--open  { left: calc(276 * var(--m)); top: calc(43 * var(--m)); transform: none; }
+  .network__quote .guillemet--close { left: calc(1195 * var(--m)); top: calc(421 * var(--m)); transform: none; }
   .network__signature {
     position: absolute;
     right: auto;
@@ -1270,10 +1270,10 @@ html.intro-active { overflow: hidden; }
   .faq__answer p {
     width: calc(1010 * var(--m));
     margin: 0 auto;
-    padding-bottom: calc(22 * var(--m));
+    padding-bottom: calc(41 * var(--m));
     color: var(--gris-mobile);
     font-size: var(--corps);
-    line-height: var(--interligne); padding-top: calc(34 * var(--m)); text-wrap: balance;
+    line-height: var(--interligne); padding-top: calc(15 * var(--m)); text-wrap: balance;
   }
 
   /* ---------- « Confiez-moi votre recherche » et « Estimez votre bien » ---------- */
