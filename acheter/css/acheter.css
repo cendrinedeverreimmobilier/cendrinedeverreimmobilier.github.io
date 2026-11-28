@@ -385,7 +385,7 @@
   .page-acheter .marquee { height: calc(490 * var(--m)); }
   .page-acheter .partners { margin: var(--espace) 0; }
   .page-acheter .reviews { margin: 0 0 var(--espace); }
-  .page-acheter .footer { height: calc(1111 * var(--m)); }
+  .page-acheter .footer { height: calc(1600 * var(--m)); }   /* remplace la hauteur « ordinateur » de cette page */
   .page-acheter .contact__title { font-size: var(--titre); line-height: var(--titre-ligne); text-wrap: balance; }
 
   /* maquette mobile V3 : de l'air entre le formulaire et « À l'affiche », puis la photo suit de près */

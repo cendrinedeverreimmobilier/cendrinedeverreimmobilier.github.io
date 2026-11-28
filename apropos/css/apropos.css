@@ -197,7 +197,6 @@
   .page-apropos .marquee { height: calc(490 * var(--m)); }
   .page-apropos .partners { margin: 0; }   /* le bandeau de mots-clés a déjà son espace blanc */
   .page-apropos .reviews { margin: 0 0 var(--espace); }
-  .page-apropos .footer { height: calc(1111 * var(--m)); }
 
   /* ---------- ordre des rubriques : la maquette montre présentation,
      « À l'affiche » puis la citation ; la suite reprend l'ordre de l'accueil mobile ---------- */

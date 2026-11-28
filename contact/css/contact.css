@@ -110,6 +110,5 @@
   .page-contact .reviews { margin: var(--espace) 0; }
   /* sous la FAQ, le bandeau d'icônes a déjà sa propre marge blanche */
   .page-contact .faq { margin-bottom: 0; }
-  .page-contact .footer { height: calc(1111 * var(--m)); }
   .page-contact .contact__title { font-size: var(--titre); line-height: var(--titre-ligne); text-wrap: balance; }
 }
