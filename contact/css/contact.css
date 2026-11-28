@@ -89,7 +89,7 @@
    MOBILE (pas de maquette mobile : photo, puis formulaire, puis sections)
    ===================================================================== */
 @media (max-width: 820px) {
-  .page-contact main { padding-top: calc(288 * var(--m)); }
+  .page-contact main { padding-top: calc(267 * var(--m)); }
   .page-contact .contact__photo { width: 100%; height: calc(545 * var(--m)); }
   .page-contact .contact__photo::before { background-size: cover; background-position: center 30%; }
   .page-contact .contact__side { padding: calc(100 * var(--m)) calc(30 * var(--u)) 0; }

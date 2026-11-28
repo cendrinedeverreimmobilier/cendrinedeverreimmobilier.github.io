@@ -344,7 +344,7 @@
    simple en colonne – photo puis formulaire)
    ===================================================================== */
 @media (max-width: 820px) {
-  .page-acheter main { padding-top: calc(288 * var(--m)); }
+  .page-acheter main { padding-top: calc(267 * var(--m)); }
 
   .contact { flex-direction: column; }
   .contact__photo { width: 100%; height: calc(420 * var(--u)); }
