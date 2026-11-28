@@ -152,7 +152,7 @@
   .about--page .about__content { position: static; isolation: auto; align-items: center; width: 100%; height: auto; margin: 0; padding: 0; text-align: center; }
   .about--page .about__content::before { display: none; }
   .about--page .about__heading { transform: none; }
-  .about--page .about__title { margin-top: calc(86 * var(--m)); }
+  .about--page .about__title { margin-top: calc(250 * var(--m)); }   /* même espace qu'entre deux blocs sous le bouton */
   .about--page .about__label { margin-top: calc(7 * var(--m)); }
   .about--page .about__text--mobile {
     width: auto;
@@ -195,7 +195,7 @@
   .page-apropos .reviews__photo::before { background-size: cover; background-position: center 40%; }
   .page-apropos .values { height: auto; padding-top: calc(195 * var(--m)); }
   .page-apropos .marquee { height: calc(490 * var(--m)); }
-  .page-apropos .partners { margin: 0 0 var(--espace); }
+  .page-apropos .partners { margin: 0; }   /* le bandeau de mots-clés a déjà son espace blanc */
   .page-apropos .reviews { margin: 0 0 var(--espace); }
   .page-apropos .footer { height: calc(1111 * var(--m)); }
 
