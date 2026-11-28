@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acheter – Cendrine Deverre Immobilier</title>
+  <!-- les styles communs viennent de la page d'accueil, puis acheter.css ajoute ceux de cette page -->
+  <link rel="stylesheet" href="../homepage/css/style.css">
+  <link rel="stylesheet" href="css/acheter.css">
+</head>
+<body class="page-acheter">
+
+  <!-- ========== HEADER (brun dès le haut de page, comme sur la maquette) ========== -->
+  <header>
+    <div class="hero__bar is-scrolled" data-solid>
+      <a href="../homepage/index.html" class="hero__logo">
+        <img class="logo--blanc" src="../logo/logocendrine_blanc-06.svg" alt="Cendrine Deverre">
+        <img class="logo--noir" src="../logo/logocendrine_noir-04.svg" alt="">
+      </a>
+
+      <nav class="hero__nav" aria-label="Navigation principale">
+        <a href="../apropos/index.html">À propos</a>
+        <a href="../contact/index.html">Contact</a>
+      </nav>
+
+      <button class="hero__burger" type="button" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 1. FORMULAIRE « PARLONS DE VOTRE PROJET » ========== -->
+    <section class="contact">
+      <div class="contact__photo"></div>
+
+      <!-- ========== SÉLECTEUR VENDRE / ACHETER (mobile uniquement, à cheval sur la photo) ========== -->
+      <nav class="switch is-second" aria-label="Vendre ou acheter">
+        <span class="switch__thumb" aria-hidden="true"></span>
+        <a class="switch__option" href="../contact/index.html">Vendre</a>
+        <a class="switch__option is-active" href="../acheter/index.html" aria-current="page">Acheter</a>
+      </nav>
+
+      <div class="contact__side">
+        <h1 class="contact__title">Parlons de votre projet</h1>
+
+        <!-- envoi par e-mail : voir ../envoi-email/GUIDE.md -->
+        <form class="form" action="#" method="post" novalidate>
+
+          <div role="group" class="form__group form__group--wide">
+            <p class="form__label">Localisation</p>
+            <div class="field field--location" id="localisation">
+              <input type="text" name="localisation" id="localisation-input" placeholder="Ville, code postal, région, département…" aria-label="Localisation" required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="localisation-liste" aria-autocomplete="list">
+              <!-- renseignés automatiquement quand on choisit une suggestion (pour l'e-mail, plus tard) -->
+              <input type="hidden" name="localisation_type" id="localisation-type">
+              <input type="hidden" name="localisation_code" id="localisation-code">
+              <ul class="suggest" id="localisation-liste" role="listbox" hidden></ul>
+            </div>
+          </div>
+
+          <div role="group" class="form__group form__group--wide form__group--bien">
+            <p class="form__label">Caractéristiques du bien</p>
+            <div class="field field--select">
+              <select name="type_de_bien" aria-label="Type de bien">
+                <option value="" selected disabled hidden>Types de bien</option>
+                <option>Appartement</option>
+                <option>Maison</option>
+                <option>Immeuble</option>
+                <option>Terrain</option>
+                <option>Local commercial</option>
+                <option>Autre</option>
+              </select>
+            </div>
+
+            <div class="form__row">
+              <div class="field field--unit" data-unit="€">
+                <input type="text" inputmode="numeric" name="budget_maximum" placeholder="Budget maximum" aria-label="Budget maximum" pattern="[0-9 ]+" data-live>
+              </div>
+              <div class="field field--unit field--unit-m2" data-unit="m²">
+                <input type="text" inputmode="numeric" name="surface_minimum" placeholder="Surface minimum*" aria-label="Surface minimum" required pattern="[0-9]+([.,][0-9]+)?" data-live>
+              </div>
+            </div>
+
+            <div class="field field--stepper">
+              <input type="number" name="nombre_de_pieces" min="1" placeholder="Nombre de pièces" aria-label="Nombre de pièces">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Moins de pièces">-</button>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="Plus de pièces">+</button>
+            </div>
+          </div>
+
+          <div role="group" class="form__group form__group--perso">
+            <p class="form__label">Coordonnées personnelles</p>
+            <div class="form__row">
+              <div class="field"><input type="text" name="nom" placeholder="Nom*" aria-label="Nom" required autocomplete="family-name"></div>
+              <div class="field"><input type="text" name="prenom" placeholder="Prénom*" aria-label="Prénom" required autocomplete="given-name"></div>
+            </div>
+            <div class="form__row">
+              <div class="field"><input type="text" inputmode="email" name="email" placeholder="E-mail*" aria-label="E-mail" required pattern=".*@.*" autocomplete="email"></div>
+              <div class="field"><input type="tel" name="telephone" placeholder="Téléphone*" aria-label="Téléphone" required pattern="\+?([\s.\(\)\-]*[0-9]){9,}[\s.\(\)\-]*" autocomplete="tel"></div>
+            </div>
+          </div>
+
+          <div role="group" class="form__group form__group--perso form__group--projet">
+            <p class="form__label">À propos de votre projet</p>
+            <div class="field field--textarea">
+              <textarea name="message" placeholder="Parlez-nous de votre projet" aria-label="À propos de votre projet" rows="3"></textarea>
+            </div>
+          </div>
+
+          <!-- piège anti-robots : champ invisible, qu'une personne ne remplit jamais -->
+          <input class="form__trap" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <button class="form__submit" type="submit">Envoyer</button>
+        </form>
+        <p class="form__note">Vos données personnelles sont exclusivement utilisées par Cendrine Deverre Immobilier <br>et ne sont jamais transmises à des tiers ni utilisées à des fins commerciales.</p>
+      </div>
+    </section>
+
+    <!-- ========== NOS BIENS À L'AFFICHE (identique sur toutes les pages ; les annonces sont dans homepage/js/annonces.js) ========== -->
+    <section class="annonces" aria-label="Nos biens à l'affiche">
+      <h2 class="annonces__title">À l’affiche</h2>
+
+      <div class="annonces__stage">
+        <div class="annonces__track"></div>
+        <div class="annonces__card"></div>
+      </div>
+
+      <a class="annonces__all" href="https://www.immonot.com/immobilier-notaire/office/OFFI0000012507/annonces-immobilieres-notaire-selarl-ht-o-notaires-et-conseils-angers-haye-texier.html" target="_blank" rel="noopener noreferrer">
+        Voir tous nos biens
+        <svg viewBox="0 0 70 14" aria-hidden="true"><path d="M0 7h66M60 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>
+      </a>
+    </section>
+
+    <!-- ========== 2. QUESTIONS FRÉQUENTES ========== -->
+    <section class="faq">
+      <div class="faq__photo"></div>
+
+      <div class="faq__panel">
+        <h2 class="faq__title">Vendre en toute confiance</h2>
+        <p class="faq__label">Questions fréquentes</p>
+
+        <div class="faq__list">
+          <div class="faq__item">
+            <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-reponse-1" id="faq-question-1">Comment se déroule l’accompagnement ?</button>
+            <div class="faq__answer" id="faq-reponse-1" role="region" aria-labelledby="faq-question-1">
+              <div class="faq__answer-inner">
+                <p>Chaque projet bénéficie d’un accompagnement personnalisé, de la définition de vos besoins jusqu’à sa concrétisation.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-reponse-2" id="faq-question-2">Comment déterminer le juste prix de mon bien ?</button>
+            <div class="faq__answer" id="faq-reponse-2" role="region" aria-labelledby="faq-question-2">
+              <div class="faq__answer-inner">
+                <p>Le prix est défini selon les caractéristiques de votre bien, son emplacement et le marché, afin de trouver le juste équilibre entre attractivité et valorisation.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq__item is-open">
+            <button class="faq__question" type="button" aria-expanded="true" aria-controls="faq-reponse-3" id="faq-question-3">Comment garantir la discrétion de ma vente ?</button>
+            <div class="faq__answer" id="faq-reponse-3" role="region" aria-labelledby="faq-question-3">
+              <div class="faq__answer-inner">
+                <p>Chaque projet est traité avec discrétion. La stratégie de commercialisation est adaptée à vos attentes pour valoriser votre bien tout en maîtrisant sa visibilité.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-reponse-4" id="faq-question-4">Quel délai de vente ?</button>
+            <div class="faq__answer" id="faq-reponse-4" role="region" aria-labelledby="faq-question-4">
+              <div class="faq__answer-inner">
+                <p>Chaque vente est différente. Le délai dépend du bien, de son prix et de la demande. Une stratégie adaptée permet de favoriser une vente dans les meilleures conditions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. ENGAGEMENTS ========== -->
+    <section class="values">
+      <article class="value">
+        <img class="value__icon" src="../images/icons/experience.svg" alt="">
+        <h3 class="value__title">Expérience<br>&amp; expertise</h3>
+        <p class="value__text">Plus de 20 ans<br>d’expérience dans<br>l’immobilier.</p>
+      </article>
+      <article class="value">
+        <img class="value__icon" src="../images/icons/ecoute.svg" alt="">
+        <h3 class="value__title">Écoute<br>&amp; aide</h3>
+        <p class="value__text">Une approche<br>personnalisée,<br>attentive à vos besoin.</p>
+      </article>
+      <article class="value">
+        <img class="value__icon" src="../images/icons/transparence.svg" alt="">
+        <h3 class="value__title">Transparence<br>&amp; confiance</h3>
+        <p class="value__text">Une communication<br>claire et honnête à<br>chaque étape.</p>
+      </article>
+      <article class="value">
+        <img class="value__icon" src="../images/icons/territoire.svg" alt="">
+        <h3 class="value__title">Vision globale<br>du territoire</h3>
+        <p class="value__text">Une connaissance fine<br>des enjeux urbains et<br>locaux.</p>
+      </article>
+      <article class="value">
+        <img class="value__icon" src="../images/icons/service.svg" alt="">
+        <h3 class="value__title">Un service<br>sur-mesure</h3>
+        <p class="value__text">Des solutions<br>adaptées, avec un suivi<br>de proximité.</p>
+      </article>
+    </section>
+
+    <!-- ========== 4. CITATION ========== -->
+    <section class="network">
+      <p class="network__quote">
+        <span class="guillemet guillemet--open">“</span> Je travaille seule, mais jamais isolée.<br>
+        Au fil des années, j’ai construit un réseau de partenaires de <br class="br-m">confiance : <br class="br-d">
+        courtiers, diagnostiqueurs, entreprises de <br class="br-m">rénovation, architectes, <br class="br-d">
+        notaires, avocats, promoteurs, <br class="br-m">marchands de biens. Chaque projet <br class="br-d">
+        s’appuie sur les <br class="br-m">bonnes expertises, au bon moment. <span class="guillemet guillemet--close">”</span>
+      </p>
+      <span class="network__signature" aria-label="Cendrine">
+        <img src="../logo/logocendrine_blanc-06.svg" alt="">
+      </span>
+    </section>
+
+    <!-- ========== 5. BANDEAU DE MOTS-CLÉS ========== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Stratégie immobilière — Négociation — Accompagnement global — Réseau de partenaires — Lecture urbaine — Valorisation de biens — Suivi personnalisé — Conseil — Expertise terrain — Coordination de projet —</span>
+        <span>Stratégie immobilière — Négociation — Accompagnement global — Réseau de partenaires — Lecture urbaine — Valorisation de biens — Suivi personnalisé — Conseil — Expertise terrain — Coordination de projet —</span>
+      </div>
+    </div>
+
+    <!-- ========== 6. AVIS ========== -->
+    <section class="reviews">
+      <div class="reviews__left">
+        <h2 class="reviews__title">Vos retours<span class="only-desktop"> comptent</span></h2>
+
+        <article class="review">
+          <div class="review__head">
+            <span class="review__names">
+              <span class="review__name is-active">Pauline D.</span>
+              <span class="review__name">Céline R.</span>
+            </span>
+            <span class="review__stars" aria-label="5 étoiles sur 5">★★★★★</span>
+          </div>
+          <div class="review__text">
+            <blockquote class="review__quote is-active">
+              J’ai été accompagnée par Cendrine pour la vente de mon bien et je ne peux que la recommander. Elle a su être à l’écoute, de très bon conseil et toujours disponible tout au long du processus<span class="only-desktop">. Son professionnalisme, sa connaissance du marché et son approche humaine ont vraiment fait la différence. Une expérience sereine et efficace !</span><span class="only-mobile">&nbsp;!</span>
+            </blockquote>
+            <blockquote class="review__quote">
+              J’ai eu la chance d’être accompagnée par Cendrine dans mon projet immobilier et je suis ravie de cette expérience. Elle a été présente à chaque étape, toujours réactive, à l’écoute et de très bon conseil<span class="only-desktop">. Son sérieux, sa transparence et sa gentillesse m’ont permis d’avancer en toute confiance. Un accompagnement de qualité que je recommande sans hésiter !</span><span class="only-mobile">&nbsp;!</span>
+            </blockquote>
+          </div>
+        </article>
+      </div>
+
+      <div class="reviews__photo"></div>
+    </section>
+
+    <!-- ========== 7. ESTIMATION ========== -->
+    <section class="search search--estimation">
+      <h2 class="search__title">Estimez votre bien</h2>
+      <a href="../contact/index.html" class="search__button">Rendez-vous d’estimation</a>
+    </section>
+
+    <!-- ========== 8. PARTENAIRES ========== -->
+    <section class="partners">
+      <div class="partners__intro">
+        <h2 class="partners__title">Mes partenaires<br>privilégiés</h2>
+        <p class="partners__text">Un réseau de confiance, choisis pour leur expertise, pour vous accompagner à chaque étape de votre projet immobilier.</p>
+      </div>
+      <div class="partners__logos">
+        <img src="../logo/partenaires/web/immonot.png" alt="Immonot Pro" width="600" height="197" style="--logo: 242">
+        <img src="../logo/partenaires/web/insulae.png" alt="Insulaé, construction, rénovation, extension" width="600" height="244" style="--logo: 213">
+        <img src="../logo/partenaires/web/adn-controles.png" alt="ADN Contrôles, diagnostics immobiliers" width="600" height="144" style="--logo: 235">
+        <img src="../logo/partenaires/web/hto-notaires.png" alt="HT&amp;O, notaires et conseils" width="579" height="303" style="--logo: 205">
+        <img src="../logo/partenaires/web/finance-conseil.png" alt="Finance Conseil" width="351" height="136" style="--logo: 199">
+        <img src="../logo/partenaires/web/kave-home.png" alt="Kave Home" width="600" height="199" style="--logo: 205">
+      </div>
+    </section>
+
+
+
+    <!-- ========== 9. BANDEAU « DES LIEUX SINGULIERS » (photo + voile noir 20 %) ========== -->
+    <section class="band">
+      <p class="band__text">Des lieux singuliers, des projets <br class="br-m">qui vous ressemblent.</p>
+    </section>
+
+  </main>
+
+  <!-- ========== PIED DE PAGE ========== -->
+  <footer class="footer">
+    <img class="footer__logo" src="../logo/logocendrine_blanc-07.svg" alt="Cendrine Deverre – Immobilier sur-mesure">
+
+    <div class="footer__cols">
+      <div class="footer__col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../acheter/index.html">Acheter</a></li>
+          <li><a href="../contact/index.html">Vendre</a></li>
+           <li><a href="../contact/index.html">Estimer</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+33664799608">Téléphone</a></li>
+          <li><a href="mailto:deverre.cendrine@gmail.com">Mail</a></li>
+          <li><a href="https://www.linkedin.com/in/cendrine-deverre-14563111a/" target="_blank" rel="noopener noreferrer">Linkedin</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Rendez-vous</h3>
+        <address><a class="footer__map" href="https://www.google.com/maps/search/?api=1&amp;query=14+quai+des+Carmes%2C+49100+Angers" target="_blank" rel="noopener noreferrer" title="Voir l’adresse sur Google Maps">14 quai des Carmes, 49100 Angers</a><br>Lun. - Ven. 8h - 19h<br>Samedi sur rdv.</address>
+      </div>
+    </div>
+
+    <p class="footer__legal">Cendrine Deverre Immobilier <span class="footer__copy">©</span> Tous droits réservés</p>
+    <a class="footer__mentions" href="../mentions-legales/index.html">Mentions légales</a>
+  </footer>
+
+  <script src="../homepage/js/header.js"></script>
+  <script src="../homepage/js/switch.js"></script>
+  <script src="../homepage/js/values.js"></script>
+  <script src="../homepage/js/faq.js"></script>
+  <script src="../homepage/js/reviews.js"></script>
+  <script src="js/envoi-config.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/localisation.js"></script>
+  <script src="../homepage/js/phone.js"></script>
+  <script src="../homepage/js/annonces.js"></script>
+</body>
+</html>

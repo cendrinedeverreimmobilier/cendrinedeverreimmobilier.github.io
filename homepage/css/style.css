@@ -1,0 +1,1401 @@
+/* =====================================================================
+   CENDRINE DEVERRE – PAGE D'ACCUEIL
+   ---------------------------------------------------------------------
+   Principe : les maquettes ont été dessinées sur une largeur de
+     • 1920 px (desktop)
+     • 750 px  (mobile)
+   Toutes les tailles ci-dessous sont les mesures de la maquette,
+   converties avec l'unité --u (= 1 px de maquette).
+   Ainsi, la page garde exactement les mêmes proportions que la maquette
+   quelle que soit la largeur de l'écran.
+   Exemple : calc(36 * var(--u)) = « 36 px de la maquette ».
+   ===================================================================== */
+
+
+/* ---------- 1. POLICES ---------- */
+@font-face {
+  font-family: "OTT Neuf";
+  src: url("../../font/OTT_Neuf-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OTT Neuf";
+  src: url("../../font/OTT_Neuf-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ---------- 2. COULEURS ET UNITÉ ---------- */
+:root {
+  --brun: #352820;
+  --gris-clair: #e8e8e8;
+  --gris-texte: #a6a6a6;
+  --gris-mots: #d3d3d3;
+  --blanc: #ffffff;
+  --noir: #000000;
+  --footer-gris: #a09997;
+
+  /* 1 px de la maquette desktop (largeur maximale : 1920 px) */
+  --u: calc(min(100vw, 1920px) / 1920);
+  --gutter: max(0px, calc((100vw - 1920px) / 2));
+}
+
+
+/* ---------- 3. RÉGLAGES DE BASE ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "OTT Neuf", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  color: var(--noir);
+  background: var(--blanc);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Sur un écran plus large que la maquette (1920 px), les images et les
+   blocs de couleur s'étirent jusqu'aux bords, mais les textes et les
+   éléments gardent leur place : ils restent dans un cadre de 1920 px
+   centré. --gutter = la marge ajoutée de chaque côté (0 sous 1920 px). */
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, p, blockquote { margin: 0; font-weight: 400; }
+
+.only-mobile { display: none; }
+/* éléments qui n'existent que sur mobile */
+.switch, .about__text--mobile, .about__more { display: none; }
+.values__track { display: contents; }
+.value--copy { display: none; }
+.br-m { display: none; }
+.sans-coupure { white-space: nowrap; }   /* « Saint-Léonard » ne se coupe pas */
+/* sur ordinateur, seules les maquettes de l'accueil ont le guillemet ouvrant */
+.page-apropos .network__quote .guillemet--open, .page-contact .network__quote .guillemet--open, .page-acheter .network__quote .guillemet--open { display: none; }
+
+
+/* ---------- 3b. PAGE D'INTRO ---------- */
+/* Écran blanc avec le logo au centre. Il reste 2 s, puis s'efface en 0,9 s. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--blanc);
+  animation: intro-out 0.9s ease 2s forwards;
+}
+.intro__logo {
+  width: min(calc(560 * var(--u)), 80vw);
+  height: auto;
+}
+@keyframes intro-out {
+  from { opacity: 1; visibility: visible; }
+  99%  { opacity: 0; visibility: visible; }
+  to   { opacity: 0; visibility: hidden; }
+}
+/* intro déjà vue pendant cette visite : on ne l'affiche pas */
+html.intro-vue .intro { display: none; }
+
+/* pendant l'intro, on empêche de faire défiler la page */
+html.intro-active { overflow: hidden; }
+
+
+/* ---------- 4. BANDEAU D'ACCUEIL (hero) ---------- */
+.hero {
+  position: relative;
+  height: calc(634 * var(--u));
+  overflow: hidden;
+  color: var(--blanc);
+}
+
+/* La photo est dans un calque à part pour pouvoir s'animer.
+   Au repos elle est très légèrement agrandie ; au survol de la souris
+   elle "dézoome" doucement jusqu'à sa taille normale. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* La photo (2300 px de large) est plus grande que la maquette : elle est
+     agrandie et placée pour que, dans le cadre de 1920 px, on voie
+     exactement ce que montre la maquette. Au-delà, on voit le reste de la photo. */
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 35%), url("../../images/piece6.webp");
+  background-repeat: no-repeat;
+  background-size: 100% 100%, calc(4542 * var(--u)) auto;
+  background-position: 0 0, calc(50% - 67 * var(--u)) calc(-924 * var(--u));
+  transform: scale(1.06);
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (hover: hover) {
+  .hero:hover::before { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { transition: none; }
+}
+
+/* Même effet de dézoom pour les autres photos du site.
+   Chaque photo est un calque (::before) qui se réduit doucement au survol
+   de son bloc. Le calque est découpé par "overflow: hidden". */
+.search,
+.reviews__photo,
+.faq__photo {
+  position: relative;
+  overflow: hidden;
+}
+.search::before,
+.reviews__photo::before,
+.faq__photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transform: scale(1.06);
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+/* Chaque photo est placée pour que le cadre de 1920 px montre exactement la
+   maquette (taille et décalage mesurés), le reste de la photo apparaît
+   sur les écrans plus larges. */
+.search::before {
+  background-image: url("../../images/piece5.webp");
+  background-size: calc(5117 * var(--u)) auto;
+  background-position: calc(50% - 2 * var(--u)) calc(-1104 * var(--u));
+}
+.reviews__photo::before { background-image: url("../../images/piece1_avis.webp"); background-position: center 50%; }
+.faq__photo::before {
+  background-image: url("../../images/piece3.webp");
+  background-size: calc(2679 * var(--u)) auto;
+  background-position: calc(100% + 799 * var(--u)) calc(-448 * var(--u));
+}
+
+@media (hover: hover) {
+  .search:hover::before,
+  .reviews__photo:hover::before,
+  .faq__photo:hover::before { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search::before, .reviews__photo::before, .faq__photo::before { transition: none; }
+}
+
+/* Header : reste toujours visible en haut de l'écran quand on défile.
+   • en haut de page : transparent, par-dessus la photo
+   • en descendant   : fond brun   (classe .is-scrolled, ajoutée par js/header.js)
+   • en remontant    : fond blanc  (classe .is-up, ajoutée par js/header.js)
+   Les changements de couleur se font en fondu grâce à "transition". */
+.hero__bar {
+  --duree: 0.6s;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: calc(73 * var(--u));
+  padding: calc(13 * var(--u)) calc(100 * var(--u) + var(--gutter)) 0 calc(98 * var(--u) + var(--gutter));
+  background-color: rgba(53, 40, 32, 0);
+  color: var(--blanc);
+  transition: background-color var(--duree) ease, color var(--duree) ease;
+}
+.hero__bar.is-scrolled { background-color: var(--brun); }
+.hero__bar.is-up       { background-color: var(--blanc); color: var(--noir); }
+.hero__bar.is-dark     { color: var(--noir); }
+.hero__bar.is-dark .logo--noir  { opacity: 1; }
+.hero__bar.is-dark .logo--blanc { opacity: 0; }
+
+/* Logo : deux versions superposées (blanc / noir) qui se fondent l'une dans l'autre */
+.hero__logo {
+  position: relative;
+  display: block;
+  width: calc(246 * var(--u));
+  margin: 0 0 0 calc(-25 * var(--u));
+}
+.hero__logo img {
+  width: 100%;
+  height: auto;
+  transition: opacity var(--duree) ease;
+}
+.hero__logo .logo--noir { position: absolute; top: 0; left: 0; opacity: 0; }
+.hero__bar.is-up .logo--noir   { opacity: 1; }
+.hero__bar.is-up .logo--blanc  { opacity: 0; }
+
+.hero__nav {
+  display: flex;
+  gap: calc(48 * var(--u));
+  padding-top: calc(19.5 * var(--u));
+  font-weight: 700;
+  font-size: calc(12 * var(--u));
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__bar, .hero__logo img { transition: none; }
+}
+
+.hero__burger { display: none; }
+
+.hero__quote {
+  position: absolute;
+  z-index: 1;
+  left: calc(132 * var(--u) + var(--gutter));
+  bottom: calc(82 * var(--u));
+  font-size: calc(36 * var(--u));
+  line-height: calc(49 * var(--u));
+}
+
+
+/* ---------- 5. PRÉSENTATION ---------- */
+.about {
+  display: flex;
+  padding: calc(82 * var(--u)) 0 calc(83 * var(--u)) calc(135 * var(--u) + var(--gutter));
+}
+
+.about__photo {
+  flex: none;
+  width: calc(687 * var(--u));
+  height: calc(807 * var(--u));
+  object-fit: cover;
+  object-position: center 70%;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+  width: calc(735 * var(--u));
+  margin-left: calc(161 * var(--u));
+  padding-top: calc(42.5 * var(--u));
+}
+
+.about__heading {
+  display: flex;
+  align-items: baseline;
+  gap: calc(54 * var(--u));
+}
+
+.about__title {
+  font-size: calc(40 * var(--u));
+  line-height: 1.1;
+}
+
+.about__label {
+  font-size: calc(11 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.about__text {
+  width: calc(735 * var(--u));
+  margin-top: calc(34.5 * var(--u));
+  font-size: calc(22 * var(--u));
+  line-height: calc(34 * var(--u));
+}
+.about__text p + p { margin-top: calc(34 * var(--u)); }
+
+.about__buttons {
+  margin-top: auto;
+  margin-left: calc(107 * var(--u));
+  width: calc(450 * var(--u));
+}
+
+.btn {
+  display: block;
+  height: calc(55 * var(--u));
+  line-height: calc(53 * var(--u));
+  border: 1px solid var(--brun);
+  border-radius: calc(5 * var(--u));
+  text-align: center;
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.btn--dark  { background: var(--brun); color: var(--blanc); }
+.btn--light { margin-top: calc(17 * var(--u)); background: var(--blanc); color: var(--brun); }
+
+
+/* ---------- 6. BANDEAU « CONFIEZ-MOI VOTRE RECHERCHE » ---------- */
+.search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(370 * var(--u));
+  padding-top: calc(16 * var(--u));
+  color: var(--blanc);
+}
+.search > * { position: relative; z-index: 1; }
+
+.search__title {
+  font-size: calc(40 * var(--u));
+  line-height: 1.2;
+}
+
+.search__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(574 * var(--u));
+  height: calc(56 * var(--u));
+  margin-top: calc(24 * var(--u));
+  background: var(--blanc);
+  border-radius: calc(5 * var(--u));
+  color: #9b9b9b;
+  font-size: calc(19.5 * var(--u));
+  letter-spacing: 0.02em;
+}
+
+
+/* ---------- 7. CITATION SUR FOND BRUN ---------- */
+.network {
+  position: relative;
+  height: calc(370 * var(--u));
+  padding-top: calc(97 * var(--u));
+  background: var(--brun);
+  color: var(--blanc);
+  text-align: center;
+}
+
+.network__quote {
+  font-size: calc(22 * var(--u));
+  font-weight: 700;
+  line-height: calc(34 * var(--u));
+  padding-right: calc(24 * var(--u));
+}
+/* grands guillemets : ouvrant en haut à gauche, fermant en bas à droite */
+.network__quote .guillemet {
+  display: inline-block;
+  width: 0;
+  overflow: visible;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: calc(72 * var(--u));
+  font-weight: 700;
+  line-height: 0;
+}
+.network__quote .guillemet--open  { transform: translate(calc(-48 * var(--u)), calc(14 * var(--u))); margin-right: calc(4 * var(--u)); }
+.network__quote .guillemet--close { transform: translate(calc(19 * var(--u)), calc(55 * var(--u))); }
+
+/* La signature est le mot « Cendrine » du logo : on n'affiche que sa partie gauche */
+.network__signature {
+  position: absolute;
+  right: calc(248 * var(--u) + var(--gutter));
+  top: calc(274 * var(--u));
+  display: block;
+  width: calc(173 * var(--u));
+  height: calc(50 * var(--u));
+  overflow: hidden;
+}
+.network__signature img {
+  max-width: none;
+  width: calc(422 * var(--u));
+  margin: calc(-20 * var(--u)) 0 0 calc(-40 * var(--u));
+}
+
+
+/* ---------- 8. AVIS CLIENT + PHOTO ---------- */
+.reviews {
+  display: flex;
+  margin-top: calc(83 * var(--u));
+}
+
+.reviews__left {
+  flex: none;
+  width: calc(907 * var(--u) + var(--gutter));
+  padding-left: calc(122 * var(--u) + var(--gutter));
+}
+
+.reviews__title {
+  white-space: nowrap;
+  margin-top: calc(70 * var(--u));
+  font-size: calc(40 * var(--u));
+  line-height: 1.1;
+}
+
+.review {
+  width: calc(602 * var(--u));
+  margin-top: calc(51 * var(--u));
+}
+
+.review__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: calc(34 * var(--u));
+  font-size: calc(20.1 * var(--u));
+}
+.review__stars { font-size: calc(29 * var(--u)); letter-spacing: 0; }
+
+/* Témoignages empilés les uns sur les autres : le bloc garde la hauteur du
+   plus long, donc rien ne saute quand on passe de l'un à l'autre.
+   Le sortant s'efface d'abord (0,7 s), puis le suivant apparaît (délai 0,7 s). */
+.review__names,
+.review__text { display: grid; }
+.review__name,
+.review__quote {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.review__name.is-active,
+.review__quote.is-active {
+  opacity: 1;
+  transition: opacity 0.9s ease 0.7s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .review__name, .review__quote,
+  .review__name.is-active, .review__quote.is-active { transition: none; }
+}
+
+.review__text {
+  margin-top: calc(22 * var(--u));
+  padding-left: calc(26 * var(--u));
+  border-left: calc(8 * var(--u)) solid #d0d0d0;
+  border-radius: calc(4 * var(--u));
+  color: var(--gris-texte);
+  font-size: calc(22 * var(--u));
+  line-height: calc(24 * var(--u));
+  padding-block: calc(11 * var(--u));
+}
+
+.reviews__photo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(496 * var(--u));
+  color: var(--blanc);
+}
+
+
+/* ---------- 9. BANDEAU DE MOTS-CLÉS (défile lentement vers la droite, sans fin) ---------- */
+.marquee {
+  display: flex;
+  align-items: center;
+  height: calc(208 * var(--u));
+  padding-top: calc(4 * var(--u));
+  overflow: hidden;
+  color: var(--gris-mots);
+  white-space: nowrap;
+}
+
+/* La piste contient le même texte 2 fois : quand elle a glissé de la
+   largeur d'un texte, elle repart du début sans qu'on voie la couture. */
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: defilement 150s linear infinite;
+}
+
+.marquee__track span {
+  padding-right: 0.4em;
+  font-weight: 700;
+  font-size: calc(41 * var(--u));
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@keyframes defilement {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* Pour les personnes qui ont désactivé les animations sur leur appareil */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+}
+
+
+/* ---------- 10. QUESTIONS FRÉQUENTES ---------- */
+.faq {
+  display: flex;
+  height: calc(651 * var(--u));
+}
+
+.faq__photo {
+  flex: none;
+  width: calc(903 * var(--u) + var(--gutter));
+}
+
+.faq__panel {
+  flex: 1;
+  padding: calc(77 * var(--u)) calc(135 * var(--u) + var(--gutter)) 0 calc(107 * var(--u));
+  background: #ededed;
+}
+
+.faq__title {
+  margin-left: calc(26 * var(--u));
+  text-align: center;
+  font-size: calc(40 * var(--u));
+  line-height: 1.2;
+}
+
+.faq__label {
+  margin-top: calc(9 * var(--u));
+  margin-right: calc(40 * var(--u));
+  text-align: center;
+  font-size: calc(11 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.faq__list { margin-top: calc(47 * var(--u)); }
+
+/* Chaque question est un bouton ; sa réponse glisse et apparaît en fondu.
+   La hauteur s'anime grâce à "grid-template-rows" (0fr = fermé, 1fr = ouvert). */
+.faq__item { border-top: 1px solid var(--brun); }
+.faq__item:last-child { border-bottom: 1px solid var(--brun); }
+
+.faq__question {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(67 * var(--u));
+  margin: 0;
+  padding: 0 calc(90 * var(--u)) 0 calc(40 * var(--u));
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  font-size: calc(22 * var(--u));
+}
+.faq__question:focus-visible { outline: 2px solid var(--brun); outline-offset: -4px; }
+
+/* petit chevron à droite : "v" qui pivote d'un demi-tour quand c'est ouvert */
+.faq__question::after {
+  content: "v";
+  position: absolute;
+  right: calc(40 * var(--u));
+  font-size: calc(26 * var(--u));
+  font-weight: 700;
+  transition: transform 0.45s ease;
+}
+.faq__item.is-open .faq__question::after { transform: rotate(180deg); }
+
+.faq__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s ease, opacity 0.35s ease;
+}
+.faq__item.is-open .faq__answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.faq__answer-inner { min-height: 0; overflow: hidden; }
+
+.faq__answer p {
+  width: calc(650 * var(--u));
+  margin: calc(10 * var(--u)) auto 0;
+  padding-bottom: calc(33 * var(--u));
+  text-align: center;
+  color: #717171;
+  font-size: calc(21.5 * var(--u));
+  line-height: calc(24 * var(--u));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__answer, .faq__question::after { transition: none; }
+}
+
+
+/* ---------- 10b. ENGAGEMENTS (icônes) ---------- */
+.values {
+  display: flex;
+  height: calc(567 * var(--u));
+  padding: calc(104 * var(--u)) 0 0 calc(111 * var(--u) + var(--gutter));
+}
+.value {
+  width: calc(342 * var(--u));
+  text-align: center;
+}
+.value__icon {
+  width: calc(342 * var(--u));
+  height: auto;
+  margin: 0;
+}
+.value__title {
+  margin: calc(7 * var(--u)) 0 0;
+  color: var(--brun);
+  font-weight: 400;
+  font-size: calc(40 * var(--u));
+  line-height: calc(43 * var(--u));
+}
+.value__text {
+  margin: calc(17 * var(--u)) 0 0;
+  color: var(--gris-texte);
+  font-size: calc(22 * var(--u));
+  line-height: calc(24 * var(--u));
+}
+
+
+/* ---------- 10c. ESTIMATION (même bloc que « Confiez-moi », autre photo) ---------- */
+.search--estimation::before {
+  background-image: url("../../images/piece7.webp");
+  background-size: calc(5094 * var(--u)) auto;
+  background-position: calc(50% - 11 * var(--u)) calc(-882 * var(--u));
+}
+
+
+/* ---------- 10d. PARTENAIRES ---------- */
+.partners {
+  display: flex;
+  height: calc(370 * var(--u));
+  margin: calc(82 * var(--u)) calc(128 * var(--u) + var(--gutter)) calc(80 * var(--u));
+  border: 1px solid var(--brun);
+}
+.partners__intro {
+  flex: none;
+  width: calc(611 * var(--u));
+  padding: calc(66 * var(--u)) calc(40 * var(--u)) 0 calc(81 * var(--u));
+  border-right: 1px solid var(--brun);
+  background: #ededed;
+}
+.partners__title {
+  color: var(--brun);
+  font-size: calc(40 * var(--u));
+  line-height: calc(43 * var(--u));
+}
+.partners__text {
+  margin-top: calc(25 * var(--u));
+  font-size: calc(22 * var(--u));
+  line-height: calc(34 * var(--u));
+}
+.partners__logos {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, calc(310 * var(--u)));
+  grid-auto-rows: calc(167 * var(--u));
+  justify-content: center;
+  align-content: center;
+  justify-items: center;
+  align-items: center;
+}
+/* chaque logo a sa largeur (--logo, en px de la maquette) pour un ensemble équilibré */
+.partners__logos img {
+  width: calc(var(--logo) * var(--u));
+  height: auto;
+}
+
+
+/* ---------- 10e. BANDEAU PHOTO AVEC VOILE NOIR 20 % ---------- */
+/* (les pages À propos et Contact réutilisent ce bloc avec leur propre photo / cadrage) */
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(838 * var(--u));
+  overflow: hidden;
+  color: var(--blanc);
+}
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../../images/piece10.webp") no-repeat;
+  background-size: max(calc(1956 * var(--u)), 100%) auto;
+  background-position: 50% calc(-656 * var(--u));
+  transform: scale(1.06);
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.band::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.2); }
+@media (hover: hover) { .band:hover::before { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .band::before { transition: none; } }
+.band__text {
+  position: relative;
+  z-index: 1;
+  margin: calc(30 * var(--u)) 0 0 calc(16 * var(--u));
+  font-size: calc(40 * var(--u));
+  line-height: 1.2;
+  text-align: center;
+}
+
+
+/* ---------- 11. PIED DE PAGE ---------- */
+.footer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: calc(544 * var(--u));
+  padding-top: 0;
+  background: var(--brun);
+  color: var(--blanc);
+}
+.footer__logo {
+  align-self: center;
+  transform: translateX(calc(16 * var(--u)));
+  width: calc(892 * var(--u));
+  margin-top: calc(-9 * var(--u));
+  height: auto;
+}
+
+.footer__cols {
+  display: flex;
+  margin: calc(32 * var(--u)) 0 0 calc(515 * var(--u) + var(--gutter));
+}
+.footer__col { width: calc(295 * var(--u)); }
+.footer__col:nth-child(2) { width: calc(293 * var(--u)); }
+.footer__col:last-child { width: auto; }
+
+.footer h3 {
+  margin: 0;
+  color: var(--footer-gris);
+  font-weight: 700;
+  font-size: calc(19.5 * var(--u));
+  line-height: calc(28 * var(--u));
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.footer ul { margin: calc(2 * var(--u)) 0 0; padding: 0; list-style: none; }
+.footer li,
+.footer address {
+  color: var(--footer-gris);
+  font-style: normal;
+  font-size: calc(18 * var(--u));
+  line-height: calc(25.5 * var(--u));
+}
+.footer address { margin-top: calc(2 * var(--u)); }   /* même hauteur que les listes voisines */
+.footer__copy { font-size: 1.4em; line-height: 0; vertical-align: -0.08em; }
+
+.footer__legal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(53 * var(--u));
+  text-align: center;
+  font-size: calc(11.5 * var(--u));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+/* lien « Mentions légales », en bas à droite */
+.footer__mentions {
+  position: absolute;
+  right: calc(212 * var(--u) + var(--gutter));
+  bottom: calc(53 * var(--u));
+  font-size: calc(11.5 * var(--u));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.footer__mentions:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* adresse cliquable (ouvre Google Maps) */
+.footer__map:hover, .footer__map:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* bulle « Appeler / Envoyer un SMS » du lien Téléphone (pied de page) */
+.phone { position: relative; }
+.phone__menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8 * var(--u));
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: calc(190 * var(--u));
+  padding: calc(6 * var(--u)) 0;
+  border-radius: calc(5 * var(--u));
+  background: var(--blanc);
+  box-shadow: 0 calc(3 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.3);
+}
+.phone__menu[hidden] { display: none; }
+.phone__menu a {
+  padding: calc(9 * var(--u)) calc(18 * var(--u));
+  color: var(--brun);
+  font-size: calc(18 * var(--u));
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.phone__menu a:hover { background: #f1f1f1; }
+
+
+/* ---------- 10f. « À L'AFFICHE » (bande de photos qui défile) ---------- */
+/* Dimensions de la maquette de 1920 px : bandeau gris 125 px, photos 623 x 306 px
+   (3 visibles, espace de 26 px), carte blanche 529 x 183 px en bas à gauche. */
+.annonces {
+  position: relative;
+  height: calc(618 * var(--u));
+  background: var(--blanc);
+  overflow-x: clip;   /* la bande dépasse à droite : on la coupe au bord de l'écran */
+}
+
+.annonces__title {
+  height: calc(125 * var(--u));
+  background: #ededed;
+  text-align: center;
+  font-size: calc(36 * var(--u));
+  font-weight: 400;
+  line-height: calc(125 * var(--u));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* fenêtre de la bande : pleine largeur, coupe ce qui dépasse */
+.annonces__stage {
+  position: absolute;
+  top: calc(153 * var(--u));
+  left: 0;
+  right: 0;
+  height: calc(306 * var(--u));
+  /* la carte doit pouvoir dépasser sous la bande : on ne coupe que la bande */
+}
+.annonces__track {
+  --photo-w: calc((100vw - 52 * var(--u)) / 3);
+  display: flex;
+  gap: calc(26 * var(--u));
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+.annonce__photo-wrap {
+  position: relative;
+  flex: none;
+  width: var(--photo-w);
+  height: 100%;
+  overflow: hidden;
+}
+.annonce__photo {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* même effet de dézoom au survol que les autres photos du site */
+  transform: scale(1.06);
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (hover: hover) {
+  .annonce__photo-wrap:hover .annonce__photo { transform: scale(1); }
+}
+
+/* carte blanche : texte non cliquable ; le texte change en fondu */
+.annonces__card {
+  position: absolute;
+  left: calc(47 * var(--u) + var(--gutter));
+  top: calc(223 * var(--u));
+  width: calc(529 * var(--u));
+  height: calc(183 * var(--u));
+  z-index: 2;
+  border-radius: calc(40 * var(--u));
+  background: var(--blanc);
+  box-shadow: 0 calc(6 * var(--u)) calc(26 * var(--u)) rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  user-select: none;
+}
+.annonce__info {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.annonce__info.is-active { opacity: 1; transition: opacity 0.7s ease 0.35s; }
+.annonce__type,
+.annonce__price,
+.annonce__surface,
+.annonce__ref,
+.annonce__zip {
+  position: absolute;
+  font-size: calc(13 * var(--u));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.annonce__type  { left: calc(46 * var(--u)); top: calc(22 * var(--u)); }
+.annonce__price { right: calc(46 * var(--u)); top: calc(22 * var(--u)); }
+.annonce__surface { left: calc(46 * var(--u)); bottom: calc(24 * var(--u)); }
+.annonce__ref   { left: 0; right: 0; bottom: calc(24 * var(--u)); text-align: center; }
+.annonce__zip   { right: calc(46 * var(--u)); bottom: calc(24 * var(--u)); }
+.annonce__type sup { font-size: 0.6em; }
+.annonce__text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(52 * var(--u));
+  margin: 0;
+  text-align: center;
+  font-size: calc(22 * var(--u));
+  line-height: calc(26 * var(--u));
+}
+
+/* seul élément cliquable : « VOIR TOUS NOS BIENS → » */
+.annonces__all {
+  position: absolute;
+  top: calc(515 * var(--u));
+  left: calc(1605 * var(--u) + var(--gutter));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(14 * var(--u));
+  color: var(--noir);
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.annonces__all svg { width: calc(48 * var(--u)); height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .annonce__info, .annonce__info.is-active, .annonce__photo { transition: none; }
+}
+
+
+/* accueil sur ordinateur : photo « rendez-vous » à côté des avis (cadrage mesuré sur la maquette) */
+@media (min-width: 821px) {
+  .page-accueil .reviews__photo::before {
+    background-image: url("../../images/piece13.webp");
+    background-size: max(calc(1102 * var(--u)), calc(100% + 89 * var(--u))) auto;
+    background-position: calc(100% + 15 * var(--u)) calc(-146 * var(--u));
+  }
+}
+
+
+/* =====================================================================
+   VERSION MOBILE – d'après la maquette « homepage_mobile_V5 »
+   S'applique jusqu'à 820 px de large : téléphones et petites tablettes.
+   Toutes les mesures sont prises sur la maquette ramenée à 1500 px de
+   large : --m = 1 px de cette maquette. Les textes suivent exactement les
+   mêmes proportions que le reste, pour garder la hiérarchie du modèle.
+     Nom et titres : 62   Texte : 33   Boutons : 27   Mentions : 23
+   (--u reste utilisé par les pages sans maquette mobile.)
+   ===================================================================== */
+@media (max-width: 820px) {
+
+  :root { --u: calc(100vw / 750); --m: calc(100vw / 1500); --gris-mobile: #8e8e8e; }
+  .br-d { display: none; }
+  .br-m { display: inline; }
+
+  .only-desktop, .only-desktop-block { display: none; }
+  .only-mobile { display: inline; }
+  .page-apropos .network__quote .guillemet--open, .page-contact .network__quote .guillemet--open, .page-acheter .network__quote .guillemet--open { display: inline-block; }
+
+  /* ---------- en-tête : blanc, logo noir, bouton « = » ---------- */
+  .hero__bar {
+    --encre: var(--noir);
+    height: calc(288 * var(--m));
+    padding: 0;
+    background-color: var(--blanc);
+    color: var(--noir);
+    transition: background-color var(--duree) ease, color var(--duree) ease, height 0.4s ease;
+  }
+  .hero__bar:not(.is-away) { background-color: var(--blanc); color: var(--noir); }
+  .hero__logo {
+    position: absolute;
+    left: calc(88.5 * var(--m));
+    top: calc(119 * var(--m));
+    width: calc(665 * var(--m));
+    margin: 0;
+    transition: top 0.4s ease;
+  }
+  .hero__bar .logo--noir  { opacity: 1; }
+  .hero__bar .logo--blanc { opacity: 0; }
+
+  .hero__burger {
+    position: absolute;
+    right: calc(152 * var(--m) - 12px);
+    top: calc(218 * var(--m) - 22px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(7.5 * var(--m));
+    width: calc(82 * var(--m) + 24px);   /* zone tactile plus large que le dessin */
+    height: 44px;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: top 0.4s ease;
+  }
+  .hero__burger span { display: block; height: max(1.5px, calc(8 * var(--m))); background: currentColor; }
+  .hero__burger span:nth-child(3) { display: none; }
+
+  /* dès qu'on fait défiler : en-tête plus compact (brun en descendant, blanc en remontant) */
+  .hero__bar.is-away { height: calc(170 * var(--m)); }
+  .hero__bar.is-away .hero__logo { top: calc(13 * var(--m)); }
+  .hero__bar.is-away .hero__burger { top: calc(85 * var(--m) - 22px); }
+  .hero__bar.is-away.is-scrolled { background-color: var(--brun); color: var(--blanc); }
+  .hero__bar.is-away.is-scrolled .logo--noir  { opacity: 0; }
+  .hero__bar.is-away.is-scrolled .logo--blanc { opacity: 1; }
+
+  /* menu : encadré À PROPOS / CONTACT à la place du bouton « = » */
+  .hero__nav {
+    position: absolute;
+    right: calc(135 * var(--m));
+    top: calc(174 * var(--m));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-width: 9.2em;
+    padding: 1.05em 1.2em;
+    border: 1px solid var(--brun);
+    background: var(--blanc);
+    color: var(--brun);
+    font-size: max(11px, calc(27 * var(--m)));
+    line-height: 2.05;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .hero__nav a { display: block; width: 100%; text-align: center; }
+  .hero__bar.is-away .hero__nav { top: calc(62 * var(--m)); }
+  .hero__bar.is-menu-open .hero__nav { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+  .hero__bar.is-menu-open .hero__burger { visibility: hidden; }
+
+  /* ---------- photo d'accueil (sans la citation, comme sur la maquette) ---------- */
+  .hero { height: calc(545 * var(--m)); margin-top: calc(288 * var(--m)); }
+  .hero__quote { display: none; }
+  .hero::before {
+    background-image: url("../../images/piece6.webp");
+    background-size: calc(3896 * var(--m)) auto;
+    background-position: calc(-1172 * var(--m)) calc(-876 * var(--m));
+  }
+
+  /* ---------- sélecteur Vendre / Acheter ---------- */
+  .switch {
+    position: relative;
+    z-index: 3;
+    display: block;
+    width: calc(824 * var(--m));
+    height: calc(150 * var(--m));
+    margin: calc(-68 * var(--m)) auto 0;
+    border: 1px solid var(--brun);
+    border-radius: calc(20 * var(--m));
+    background: var(--blanc);
+    box-shadow: 0 calc(8 * var(--m)) calc(26 * var(--m)) rgba(0, 0, 0, 0.14);
+  }
+  .switch__thumb {
+    position: absolute;
+    left: calc(51 * var(--m) - 1px);
+    top: calc(25 * var(--m) - 1px);
+    width: calc(340 * var(--m));
+    height: calc(99 * var(--m));
+    border-radius: calc(17 * var(--m));
+    background: var(--brun);
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .switch.is-second .switch__thumb { transform: translateX(calc(391 * var(--m))); }
+  .switch__option {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(391 * var(--m));
+    color: var(--brun);
+    font-size: calc(27 * var(--m));
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    transition: color 0.45s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .switch__option:nth-of-type(1) { left: calc(15.5 * var(--m)); }
+  .switch__option:nth-of-type(2) { left: calc(406.5 * var(--m)); }
+  .switch__option.is-active { color: var(--blanc); }
+
+  /* ---------- présentation ---------- */
+  .about { align-items: flex-start; padding: calc(98 * var(--m)) 0 calc(79 * var(--m)) calc(147 * var(--m)); }
+  .about__photo {
+    width: calc(586 * var(--m));
+    height: calc(701 * var(--m));
+    object-position: center 82.3%;
+  }
+  .about__content {
+    flex: none;
+    align-items: center;
+    width: calc(640 * var(--m));
+    margin-left: calc(21 * var(--m));
+    padding-top: 0;
+    text-align: center;
+  }
+  .about__heading { display: block; }
+  .about__title { margin-top: calc(-11 * var(--m)); font-size: calc(61.6 * var(--m)); line-height: 1.15; white-space: nowrap; }
+  .about__label { display: block; margin-top: calc(6 * var(--m)); font-size: calc(24.2 * var(--m)); line-height: 1.3; letter-spacing: 0.035em; color: var(--brun); }
+  .about__text.about__text--mobile {
+    display: block;
+    width: auto;
+    margin-top: calc(55 * var(--m));
+    font-size: calc(33 * var(--m));
+    line-height: calc(39.4 * var(--m));
+    white-space: nowrap;
+  }
+  .about__text--mobile p + p { margin-top: calc(39.4 * var(--m)); }
+  .about__buttons { display: none; }
+  .about__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(26 * var(--m));
+    width: calc(541 * var(--m));
+    height: calc(81 * var(--m));
+    margin-top: calc(74 * var(--m));
+    border-radius: calc(18 * var(--m));
+    background: var(--brun);
+    color: var(--blanc);
+    font-size: calc(27.5 * var(--m));
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .about__more svg { width: calc(52 * var(--m)); height: auto; }
+
+  /* ---------- « À l'affiche » ---------- */
+  .annonces { height: auto; padding-bottom: calc(77 * var(--m)); }
+  .annonces__title {
+    height: calc(112 * var(--m));
+    color: var(--brun);
+    font-size: calc(47 * var(--m));
+    line-height: calc(112 * var(--m));
+    letter-spacing: 0.06em;
+  }
+  .annonces__stage { position: relative; top: auto; height: calc(835 * var(--m)); margin: calc(20 * var(--m)) 0 calc(185 * var(--m)); }   /* 134 : carte qui dépasse + 51 : espace */
+  .annonces__track { --photo-w: calc(680 * var(--m)); gap: calc(26 * var(--m)); }
+  .annonces__card {
+    left: calc(320 * var(--m));
+    top: calc(710 * var(--m));
+    width: calc(860 * var(--m));
+    height: calc(259 * var(--m));
+    border-radius: calc(28 * var(--m));
+    box-shadow: 0 calc(8 * var(--m)) calc(32 * var(--m)) rgba(0, 0, 0, 0.16);
+  }
+  .annonce__type, .annonce__price, .annonce__surface, .annonce__ref, .annonce__zip { font-size: calc(22.6 * var(--m)); line-height: 1.3; letter-spacing: 0.08em; }
+  .annonce__type, .annonce__price { top: calc(22.5 * var(--m)); }
+  .annonce__surface, .annonce__ref, .annonce__zip { bottom: calc(24 * var(--m)); }
+  .annonce__type, .annonce__surface { left: calc(42 * var(--m)); }
+  .annonce__price, .annonce__zip { right: calc(42 * var(--m)); }
+  .annonce__ref { left: 0; right: 0; }
+  /* titre de l'annonce : toujours sur 2 lignes équilibrées */
+  .annonce__text { top: calc(87 * var(--m)); padding: 0 calc(60 * var(--m)); font-size: calc(33 * var(--m)); line-height: calc(39.5 * var(--m)); text-wrap: balance; }
+  .annonce__text br { display: none; }
+  .annonces__all {
+    position: static;
+    transform: none;
+    width: max-content;
+    margin: 0 auto;
+    gap: calc(22 * var(--m));
+    color: var(--brun);
+    font-size: calc(27 * var(--m));
+    line-height: calc(30 * var(--m));
+  }
+  .annonces__all svg { width: calc(42 * var(--m)); }
+  /* flèches pleines, comme sur les maquettes mobiles */
+  .annonces__all svg, .about__cta svg { display: none; }
+  .annonces__all::after, .page-apropos .about__cta::after {
+    content: "";
+    width: calc(52 * var(--m));
+    height: calc(17 * var(--m));
+    background: currentColor;
+    clip-path: polygon(0 37%, 74% 37%, 74% 0, 100% 50%, 74% 100%, 74% 63%, 0 63%);
+  }
+
+  /* ---------- citation sur fond brun ---------- */
+  .network { height: auto; min-height: calc(481 * var(--m)); padding: calc(96 * var(--m)) 0 0; }
+  .network__quote { padding: 0; font-weight: 400; font-size: calc(33 * var(--m)); line-height: calc(39.4 * var(--m)); white-space: nowrap; }
+  .network__quote .guillemet {
+    position: absolute;
+    width: auto;
+    margin: 0;
+    transform: none;
+    font-family: "OTT Neuf", Georgia, serif;
+    font-size: calc(129 * var(--m));
+    line-height: 1;
+  }
+  .network__quote .guillemet--open  { left: calc(350 * var(--m)); top: calc(61 * var(--m)); transform: none; }
+  .network__quote .guillemet--close { left: calc(1097 * var(--m)); top: calc(309 * var(--m)); transform: none; }
+  .network__signature {
+    position: absolute;
+    right: auto;
+    left: calc(640 * var(--m));
+    top: calc(363 * var(--m));
+    margin: 0;
+    width: calc(222 * var(--m));
+    height: calc(66 * var(--m));
+  }
+  .network__signature img { width: calc(541 * var(--m)); margin: calc(-26 * var(--m)) 0 0 calc(-51 * var(--m)); }
+
+  /* ---------- bandeau d'icônes : défile de gauche à droite ---------- */
+  .values { display: block; height: auto; min-height: calc(558 * var(--m)); padding: calc(53 * var(--m)) 0 0; overflow: hidden; }
+  .values__track {
+    display: flex;
+    width: max-content;
+    animation: defilement 150s linear infinite;   /* durée ajustée par js/values.js */
+    will-change: transform;
+  }
+  .value, .value--copy { display: block; flex: none; width: calc(448 * var(--m)); }
+  .value__icon { width: calc(455 * var(--m)); max-width: none; margin: 0 0 0 calc(-3.5 * var(--m)); }
+  .value__title { margin-top: calc(9 * var(--m)); font-size: calc(52 * var(--m)); line-height: calc(57.5 * var(--m)); }
+  .value__text { margin-top: calc(18 * var(--m)); font-size: calc(28.7 * var(--m)); line-height: calc(32 * var(--m)); }
+
+  /* ---------- questions fréquentes : photo puis bloc gris ---------- */
+  .faq { flex-direction: column; height: auto; margin-bottom: calc(66 * var(--m)); }
+  .faq__photo { width: 100%; height: calc(442 * var(--m)); }
+  .faq__panel { padding: calc(41 * var(--m)) 0 0; }
+  .faq__title { margin: 0; font-size: calc(61.7 * var(--m)); }
+  .faq__label { margin: calc(27 * var(--m)) 0 0; font-size: calc(23.1 * var(--m)); line-height: 1.4; letter-spacing: 0.06em; }
+  .faq__list { margin-top: calc(48 * var(--m)); }
+  .faq__question {
+    height: auto;
+    min-height: calc(86 * var(--m));
+    padding: 0 calc(190 * var(--m));
+    font-size: calc(32.9 * var(--m));
+    line-height: 1.25;
+    color: var(--noir);
+  }
+  .faq__question::after { right: calc(147 * var(--m)); font-size: calc(38 * var(--m)); }
+  .faq__answer p {
+    width: calc(1040 * var(--m));
+    margin: 0 auto;
+    padding-bottom: calc(29 * var(--m));
+    color: var(--gris-mobile);
+    font-size: calc(32.8 * var(--m));
+    line-height: calc(39.4 * var(--m));
+  }
+
+  /* ---------- « Confiez-moi votre recherche » et « Estimez votre bien » ---------- */
+  .search { justify-content: flex-start; height: calc(378 * var(--m)); padding-top: calc(93 * var(--m)); }
+  .search__title { font-size: calc(61.8 * var(--m)); white-space: nowrap; }
+  .search__button {
+    width: calc(540 * var(--m));
+    height: calc(81 * var(--m));
+    margin-top: calc(26 * var(--m));
+    border: 1px solid var(--brun);
+    border-radius: calc(18 * var(--m));
+    color: var(--gris-mobile);
+    font-size: calc(32.7 * var(--m));
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  /* ---------- partenaires : d'un bord à l'autre ---------- */
+  .partners { height: auto; min-height: calc(367 * var(--m)); margin: calc(59 * var(--m)) 0 calc(77 * var(--m)); border-width: 1px 0; }
+  .partners__intro { width: calc(741 * var(--m)); padding: calc(40 * var(--m)) 0 calc(36 * var(--m)) calc(155 * var(--m)); }
+  .partners__title { color: var(--noir); font-size: calc(62 * var(--m)); line-height: calc(65 * var(--m)); }
+  .partners__text { width: calc(544 * var(--m)); margin-top: calc(17 * var(--m)); color: var(--gris-mobile); font-size: calc(32.9 * var(--m)); line-height: calc(39 * var(--m)); }
+  .partners__logos { grid-template-columns: repeat(3, calc(209.5 * var(--m))); grid-auto-rows: calc(168 * var(--m)); justify-content: start; align-content: start; padding: calc(15 * var(--m)) 0 0 calc(10 * var(--m)); }
+  .partners__logos img { width: calc(var(--logo) * 0.74 * var(--m)); }
+
+  /* ---------- avis : photo à gauche ; titre, étoiles, témoignage puis prénom ---------- */
+  .reviews { flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start; margin: 0 0 calc(69 * var(--m)); }
+  .reviews__photo { flex: none; width: calc(588 * var(--m)); height: calc(697 * var(--m)); margin-left: calc(152 * var(--m)); }
+  .reviews__left { width: calc(580 * var(--m)); margin-left: calc(55 * var(--m)); padding: 0; }
+  .reviews__title { margin-top: calc(64 * var(--m)); padding-left: calc(36 * var(--m)); font-size: calc(61 * var(--m)); }
+  .review { display: flex; flex-direction: column; position: relative; width: auto; margin: calc(21 * var(--m)) 0 0; padding-bottom: calc(22 * var(--m)); }
+  .review__head { display: contents; }
+  .review__stars { order: 1; align-self: flex-start; padding-left: calc(36 * var(--m)); color: var(--brun); font-size: calc(50 * var(--m)); line-height: 1; letter-spacing: 0; }
+  .review__text {
+    order: 2;
+    margin-top: calc(26 * var(--m));
+    padding: calc(23 * var(--m)) 0 0 calc(36 * var(--m));
+    border: 0;
+    color: var(--gris-mobile);
+    font-size: calc(32.9 * var(--m));
+    line-height: calc(39.4 * var(--m));
+  }
+  .review__quote { align-self: start; width: calc(536 * var(--m)); }
+  .review__names { order: 3; margin-top: calc(28 * var(--m)); padding-left: calc(44 * var(--m)); font-size: calc(22.2 * var(--m)); line-height: calc(30 * var(--m)); letter-spacing: 0.08em; text-transform: uppercase; }
+  .review__name { align-self: end; transform: translateY(calc(-1 * var(--recul, 0px))); }
+  /* la barre grise longe le témoignage et le prénom */
+  .review::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(76 * var(--m));        /* 50 (étoiles) + 26 */
+    bottom: var(--fin-barre, 0px);   /* calculé par js/reviews.js : la barre suit l'avis affiché */
+    transition: bottom 0.7s ease 0.35s;
+    width: calc(8 * var(--m));
+    border-radius: calc(4 * var(--m));
+    background: #d0d0d0;
+  }
+
+  /* ---------- mots-clés ---------- */
+  .marquee { height: calc(165 * var(--m)); padding-top: 0; }
+  .marquee__track span { font-size: calc(32 * var(--m)); }
+
+  /* ---------- bandeau photo « Des lieux singuliers » ---------- */
+  .band { height: calc(810 * var(--m)); }
+  .band::before { background-size: cover; background-position: 50% 44%; }
+  .band__text { margin: 0; font-size: calc(62.2 * var(--m)); line-height: calc(76 * var(--m)); white-space: nowrap; }
+
+  /* ---------- pied de page ---------- */
+  .footer { height: calc(707 * var(--m)); align-items: flex-start; padding: 0; }
+  .footer__logo {
+    align-self: flex-start;
+    width: calc(1161 * var(--m));
+    max-width: none;
+    margin: calc(-8 * var(--m)) 0 0 calc(186 * var(--m));
+    transform: none;
+  }
+  .footer__cols { margin: calc(38 * var(--m)) 0 0 calc(171 * var(--m)); }
+  .footer__col { width: calc(384 * var(--m)); }
+  .footer__col:nth-child(2) { width: calc(380 * var(--m)); }
+  .footer__col:last-child { width: auto; }
+  .footer h3 { font-size: calc(25 * var(--m)); line-height: calc(35 * var(--m)); }
+  .footer ul { margin-top: calc(3 * var(--m)); }
+  .footer li, .footer address { font-size: calc(23.3 * var(--m)); line-height: calc(33.5 * var(--m)); }
+  .footer address { margin-top: calc(3 * var(--m)); white-space: nowrap; }
+  .footer__legal { bottom: calc(70 * var(--m)); font-size: calc(15.3 * var(--m)); letter-spacing: 0.06em; }
+  /* mobile : centré sous la ligne des droits réservés (zone tactile agrandie) */
+  .footer__mentions { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(14 * var(--m)); padding: 6px 12px; line-height: 1.2; white-space: nowrap; font-size: calc(17 * var(--m)); }
+
+  /* bulle « Appeler / SMS » : gardée assez grande pour le doigt */
+  .phone__menu { min-width: 0; }
+  .phone__menu a { padding: 10px 16px; font-size: 14px; }
+
+  /* ---------- accueil : cadrages des photos et ordre des rubriques de la maquette ---------- */
+  .page-accueil .faq__photo::before { background-size: calc(3952 * var(--m)) auto; background-position: calc(-1292 * var(--m)) calc(-955 * var(--m)); }
+  .page-accueil .search:not(.search--estimation)::before { background-size: calc(5220 * var(--m)) auto; background-position: calc(-1872 * var(--m)) calc(-1130 * var(--m)); }
+  .page-accueil .search--estimation::before { background-size: calc(4052 * var(--m)) auto; background-position: calc(-1264 * var(--m)) calc(-718 * var(--m)); }
+  .page-accueil .reviews__photo::before { background-size: calc(668 * var(--m)) auto; background-position: calc(-44 * var(--m)) calc(-96 * var(--m)); }
+  .page-accueil .band::before { background-size: calc(1544 * var(--m)) auto; background-position: calc(-24 * var(--m)) calc(-446 * var(--m)); }
+
+  .page-accueil main { display: flex; flex-direction: column; }
+  .page-accueil .switch     { order: 1; align-self: center; margin-bottom: 0; }
+  .page-accueil .about      { order: 2; }
+  .page-accueil .annonces   { order: 3; }
+  .page-accueil .network    { order: 4; }
+  .page-accueil .values     { order: 5; }
+  .page-accueil .faq        { order: 6; }
+  .page-accueil .search:not(.search--estimation) { order: 7; }
+  .page-accueil .partners   { order: 8; }
+  .page-accueil .reviews    { order: 9; }
+  .page-accueil .search--estimation { order: 10; }
+  .page-accueil .marquee    { order: 11; }
+  .page-accueil .band       { order: 12; }
+}
+
+/* écran tactile : pas de survol possible, les photos gardent leur cadrage exact */
+@media (max-width: 820px) {
+  .hero::before, .search::before, .reviews__photo::before, .faq__photo::before,
+  .band::before, .annonce__photo,
+  .page-contact .band::before { transform: none; }
+}
+
+@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  .values__track { animation: none; }
+  .values { overflow-x: auto; }
+  .switch__thumb, .switch__option, .hero__nav, .review::before { transition: none; }
+}

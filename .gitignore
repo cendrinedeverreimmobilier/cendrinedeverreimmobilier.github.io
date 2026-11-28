@@ -1,0 +1,28 @@
+# =====================================================================
+# Fichiers qui restent sur l'ordinateur (non envoyés sur GitHub).
+# Attention : cette liste fonctionne avec Git et GitHub Desktop,
+# PAS avec le glisser-déposer sur le site github.com.
+# =====================================================================
+
+# fichiers de l'ordinateur et des outils
+.DS_Store
+.claude/
+.vscode/
+
+# guide et programme Google : ils ne font pas partie du site
+envoi-email/
+
+# photos originales (le site utilise les versions .webp)
+images/*.jpg
+images/*.jpeg
+images/*.png
+images/piece1.webp
+images/icons_perso.svg
+images/annonces_web/*.jpg
+
+# logos d'origine (le site utilise logo/partenaires/web/)
+logo/partenaires/*.png
+logo/partenaires/*.PNG
+logo/partenaires/*.jpg
+logo/partenaires/*.jpeg
+logo/partenaires/*.webp

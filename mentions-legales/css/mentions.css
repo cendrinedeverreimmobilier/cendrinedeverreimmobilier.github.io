@@ -1,0 +1,44 @@
+/* =====================================================================
+   PAGE « MENTIONS LÉGALES » : en-tête et pied de page communs,
+   texte simple au centre.
+   ===================================================================== */
+.legal {
+  max-width: calc(900 * var(--u));
+  margin: 0 auto;
+  padding: calc(170 * var(--u)) 0 calc(110 * var(--u));
+  font-size: max(15px, calc(19 * var(--u)));
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.legal h1 {
+  margin: 0 0 calc(30 * var(--u));
+  font-size: calc(40 * var(--u));
+  font-weight: 400;
+  text-align: center;
+}
+.legal h2 {
+  margin: 2.2em 0 0.7em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--brun);
+  color: var(--brun);
+  font-size: 1.15em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  scroll-margin-top: calc(110 * var(--u));
+}
+.legal p { margin: 0 0 1em; }
+.legal strong { font-weight: 700; }
+/* informations encore manquantes : à remplacer avant la mise en ligne */
+.legal mark { background: #ffe58a; color: inherit; }
+
+/* barème des honoraires */
+.legal__fees { width: 100%; margin: 0 0 1em; border-collapse: collapse; }
+.legal__fees th, .legal__fees td { padding: 0.55em 0.8em 0.55em 0; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+.legal__fees th { width: 44%; font-weight: 700; }
+
+@media (max-width: 820px) {
+  .legal { max-width: none; padding: calc(340 * var(--m)) 24px 40px; font-size: 14px; }
+  .legal h1 { font-size: max(22px, calc(61.8 * var(--m))); }
+  .legal h2 { scroll-margin-top: calc(200 * var(--m)); }
+}

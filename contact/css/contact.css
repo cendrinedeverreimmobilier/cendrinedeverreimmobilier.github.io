@@ -1,0 +1,113 @@
+/* =====================================================================
+   PAGE « CONTACT » – styles propres à cette page
+   Réutilise : ../homepage/css/style.css (commun) et
+   ../acheter/css/acheter.css (champs du formulaire, bouton ENVOYER, photo à gauche).
+   Même unité --u = 1 px de la maquette de 1920 px.
+   ===================================================================== */
+
+.page-contact main { padding-top: 0; }
+
+
+/* ---------- 1. FORMULAIRE ---------- */
+/* photo pleine hauteur collée en haut à gauche, même effet de dézoom que les autres */
+.page-contact .contact__photo { height: calc(888 * var(--u)); width: calc(871 * var(--u) + var(--gutter)); }
+.page-contact .contact__photo::before {
+  background-image: url("../../images/piece2.webp");
+  background-size: max(calc(871 * var(--u)), 100%) auto;
+  background-position: 0 calc(-90 * var(--u));
+}
+
+.page-contact .contact__side { padding: calc(207 * var(--u)) calc(138 * var(--u) + var(--gutter)) 0 calc(89 * var(--u)); }
+.page-contact .contact__title { width: calc(822 * var(--u)); }
+
+/* la carte blanche : seulement 2 blocs de champs */
+.page-contact .form {
+  width: calc(802 * var(--u));
+  height: auto;
+  margin: calc(43 * var(--u)) 0 0 calc(20 * var(--u));
+  padding: calc(42 * var(--u)) 0 calc(17 * var(--u));
+}
+.page-contact .form__group--perso { margin-top: 0; margin-left: calc(32 * var(--u)); width: calc(716 * var(--u)); }
+.page-contact .form__group--projet { margin-top: calc(39 * var(--u)); }
+.page-contact .form__submit { margin: calc(25 * var(--u)) 0 0 calc(32 * var(--u)); }
+
+
+/* ---------- 2. SECTIONS SUIVANTES (espaces de cette maquette) ---------- */
+.page-contact .reviews { margin-top: calc(67 * var(--u)); }
+.page-contact .reviews__photo::before {
+  background-size: max(calc(1056 * var(--u)), 100%) auto;
+  background-position: calc(100% + 0 * var(--u)) calc(-120 * var(--u));
+  background-image: url("../../images/piece0.webp");
+}
+
+.page-contact .partners { margin: calc(100 * var(--u)) calc(84 * var(--u) + var(--gutter)) calc(88 * var(--u)) calc(178 * var(--u) + var(--gutter)); }
+
+.page-contact .faq { margin-top: 0; }
+.page-contact .faq__photo::before {
+  background-image: url("../../images/piece8.webp");
+  background-size: max(calc(930 * var(--u)), 100%) auto;
+  background-position: calc(100% + 20 * var(--u)) calc(-276 * var(--u));
+}
+
+.page-contact .values { height: calc(505 * var(--u)); padding-top: calc(110 * var(--u)); }
+
+
+/* ---------- 3. BANDEAU PHOTO AVEC VOILE NOIR 20 % ---------- */
+.page-contact .band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(838 * var(--u));
+  overflow: hidden;
+  color: var(--blanc);
+}
+.page-contact .band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../../images/piece10.webp") no-repeat;
+  background-size: max(calc(1956 * var(--u)), 100%) auto;
+  background-position: 50% calc(-656 * var(--u));
+  transform: scale(1.06);
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.page-contact .band::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.2); }
+@media (hover: hover) { .page-contact .band:hover::before { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .page-contact .band::before { transition: none; } }
+.page-contact .band__text {
+  position: relative;
+  z-index: 1;
+  margin: calc(30 * var(--u)) 0 0 calc(16 * var(--u));
+  font-size: calc(40 * var(--u));
+  line-height: 1.2;
+  text-align: center;
+}
+
+
+/* =====================================================================
+   MOBILE (pas de maquette mobile : photo, puis formulaire, puis sections)
+   ===================================================================== */
+@media (max-width: 820px) {
+  .page-contact main { padding-top: calc(288 * var(--m)); }
+  .page-contact .contact__photo { width: 100%; height: calc(545 * var(--m)); }
+  .page-contact .contact__photo::before { background-size: cover; background-position: center 30%; }
+  .page-contact .contact__side { padding: calc(100 * var(--m)) calc(30 * var(--u)) 0; }
+  .page-contact .contact__title { width: auto; }
+  .page-contact .form { width: 100%; margin-left: 0; padding: calc(28 * var(--u)) calc(30 * var(--u)) calc(34 * var(--u)); }
+  .page-contact .form__group--perso { margin-left: 0; width: auto; }
+  .page-contact .form__submit { width: 100%; margin: calc(34 * var(--u)) 0 0; }
+  .page-contact .reviews__photo::before { background-size: cover; background-position: center 40%; }
+  .page-contact .band { height: calc(810 * var(--m)); }
+  .page-contact .band::before { background-size: cover; background-position: center; transform: none; }
+  .page-contact .band__text { margin: 0; font-size: calc(62.2 * var(--m)); line-height: calc(76 * var(--m)); white-space: nowrap; }
+  .page-contact .faq__photo::before { background-size: cover; background-position: center 79%; }
+
+  /* espacements des rubriques communes : mêmes valeurs que sur la maquette mobile */
+  .page-contact .values { height: auto; padding-top: calc(53 * var(--m)); }
+  .page-contact .marquee { height: calc(165 * var(--m)); }
+  .page-contact .partners { margin: calc(59 * var(--m)) 0 calc(77 * var(--m)); }
+  .page-contact .reviews { margin: calc(60 * var(--m)) 0 calc(69 * var(--m)); }
+  .page-contact .footer { height: calc(707 * var(--m)); }
+  .page-contact .contact__title { font-size: calc(61.8 * var(--m)); }
+}

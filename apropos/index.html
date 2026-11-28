@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>À propos – Cendrine Deverre Immobilier</title>
+  <link rel="stylesheet" href="../homepage/css/style.css">
+  <link rel="stylesheet" href="css/apropos.css">
+</head>
+<body class="page-apropos">
+
+  <!-- ========== HEADER (transparent avec logo et menu noirs sur la photo, comme sur la maquette) ========== -->
+  <header>
+    <div class="hero__bar is-dark" data-top="sombre">
+      <a href="../homepage/index.html" class="hero__logo" aria-label="Retour à l'accueil">
+        <img class="logo--blanc" src="../logo/logocendrine_blanc-06.svg" alt="Cendrine Deverre">
+        <img class="logo--noir" src="../logo/logocendrine_noir-04.svg" alt="">
+      </a>
+
+      <nav class="hero__nav" aria-label="Navigation principale">
+        <a href="index.html">À propos</a>
+        <a href="../contact/index.html">Contact</a>
+      </nav>
+
+      <button class="hero__burger" type="button" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== 1. PRÉSENTATION ========== -->
+    <section class="about about--page">
+      <div class="about__photo-wrap">
+        <!-- ordinateur : portrait ; mobile (820 px et moins) : photo « rendez-vous » -->
+        <picture>
+          <source media="(max-width: 820px)" srcset="../images/piece13.webp">
+          <img class="about__photo" src="../images/portrait_1.webp" alt="Cendrine Deverre, immobilier sur-mesure">
+        </picture>
+      </div>
+
+      <div class="about__content">
+        <div class="about__heading">
+          <h1 class="about__title">Cendrine Deverre</h1>
+          <span class="about__label">Immobilier sur-mesure</span>
+        </div>
+
+        <div class="about__text only-desktop-block">
+          <p>Originaire du Havre, j’ai toujours aimé découvrir <br>de nouveaux lieux, leurs histoires et ce qui les rend uniques.</p>
+          <p>Installée dans l’agglomération angevine, je suis profondément <br>attachée à ce territoire et à ceux qui le font vivre. <br>Les commerçants, les événements locaux, les quartiers qui <br>évoluent… C’est aussi à travers ces rencontres et cette <br>connaissance du quotidien que je découvre l’immobilier.</p>
+          <p>Avec plus de 20 ans d’expérience, j’ai développé une approche <br>qui mêle connaissance du terrain, curiosité et sens de <br>l’accompagnement. Mon engagement en tant qu’adjointe <br>au maire de Trélazé, en charge de la transition écologique, <br>a également enrichi mon regard sur les territoires <br>et leurs évolutions.</p>
+          <p>Aujourd’hui, j’exerce en indépendante avec l’envie de proposer <br>un accompagnement sincère et sur mesure. J’aime dénicher <br>des biens rares, des lieux qui ont une histoire ou un caractère <br>particulier, dans l’agglomération angevine comme partout en <br>France. Pour cela, je m’appuie sur mon réseau <br>et des partenaires de confiance, avec une même envie : <br>trouver le lieu qui vous ressemble.</p>
+        </div>
+
+        <!-- texte propre à la version mobile -->
+        <div class="about__text about__text--mobile">
+          <p>Originaire du Havre et aujourd’hui installée dans l’agglomération angevine, j’aime<br> découvrir les lieux, leurs histoires et ceux qui les font vivre.</p>
+          <p>Avec plus de 20 ans d’expérience dans l’immobilier, enrichis par mon engagement<br> comme adjointe au maire de Trélazé, j’ai développé une connaissance sensible des<br> territoires et de leurs évolutions.</p>
+          <p>Indépendante, je privilégie un accompagnement sincère et sur mesure, à la<br> recherche de biens singuliers, dans l’agglomération angevine comme partout en<br> France. Je m’appuie pour cela sur mon réseau et des partenaires de confiance,<br> avec une même ambition : trouver le lieu qui vous ressemble.</p>
+        </div>
+
+        <a href="../contact/index.html" class="about__cta">
+          Rencontrons-nous
+          <svg viewBox="0 0 70 14" aria-hidden="true"><path d="M0 7h66M60 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== 2. BANDEAU « DES LIEUX SINGULIERS » (photo + voile noir 20 %) ========== -->
+    <section class="band">
+      <p class="band__text">Des lieux singuliers, des projets <br class="br-m">qui vous ressemblent.</p>
+    </section>
+
+    <!-- ========== 3. ENGAGEMENTS ========== -->
+    <section class="values">
+      <article class="value">
+        <img class="value__icon" src="../images/icons/experience.svg" alt="">
+        <h3 class="value__title">Expérience<br>&amp; expertise</h3>
+        <p class="value__text">Plus de 20 ans<br>d’expérience dans<br>l’immobilier.</p>
+      </article>
+      <article class="value">
+        <img class="value__icon" src="../images/icons/ecoute.svg" alt="">
+        <h3 class="value__title">Écoute<br>&amp; aide</h3>
+        <p class="value__text">Une approche<br>personnalisée,<br>attentive à vos besoin.</p>
+      </article>
+      <article class="value">
+        <img class="value__icon" src="../images/icons/transparence.svg" alt="">
+        <h3 class="value__title">Transparence<br>&amp; confiance</h3>
+        <p class="value__text">Une communication<br>claire et honnête à<br>chaque étape.</p>
+      </article>
+      <article class="value">
+        <img class="value__icon" src="../images/icons/territoire.svg" alt="">
+        <h3 class="value__title">Vision globale<br>du territoire</h3>
+        <p class="value__text">Une connaissance fine<br>des enjeux urbains et<br>locaux.</p>
+      </article>
+      <article class="value">
+        <img class="value__icon" src="../images/icons/service.svg" alt="">
+        <h3 class="value__title">Un service<br>sur-mesure</h3>
+        <p class="value__text">Des solutions<br>adaptées, avec un suivi<br>de proximité.</p>
+      </article>
+    </section>
+
+    <!-- ========== 4. CITATION ========== -->
+    <section class="network">
+      <p class="network__quote">
+        <span class="guillemet guillemet--open">“</span> Je travaille seule, mais jamais isolée.<br>
+        Au fil des années, j’ai construit un réseau de partenaires de <br class="br-m">confiance : <br class="br-d">
+        courtiers, diagnostiqueurs, entreprises de <br class="br-m">rénovation, architectes, <br class="br-d">
+        notaires, avocats, promoteurs, <br class="br-m">marchands de biens. Chaque projet <br class="br-d">
+        s’appuie sur les <br class="br-m">bonnes expertises, au bon moment. <span class="guillemet guillemet--close">”</span>
+      </p>
+      <span class="network__signature" aria-label="Cendrine">
+        <img src="../logo/logocendrine_blanc-06.svg" alt="">
+      </span>
+    </section>
+
+    <!-- ========== 5. BANDEAU DE MOTS-CLÉS ========== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Stratégie immobilière — Négociation — Accompagnement global — Réseau de partenaires — Lecture urbaine — Valorisation de biens — Suivi personnalisé — Conseil — Expertise terrain — Coordination de projet —</span>
+        <span>Stratégie immobilière — Négociation — Accompagnement global — Réseau de partenaires — Lecture urbaine — Valorisation de biens — Suivi personnalisé — Conseil — Expertise terrain — Coordination de projet —</span>
+      </div>
+    </div>
+
+    <!-- ========== 6. AVIS ========== -->
+    <section class="reviews">
+      <div class="reviews__left">
+        <h2 class="reviews__title">Vos retours<span class="only-desktop"> comptent</span></h2>
+
+        <article class="review">
+          <div class="review__head">
+            <span class="review__names">
+              <span class="review__name is-active">Pauline D.</span>
+              <span class="review__name">Céline R.</span>
+            </span>
+            <span class="review__stars" aria-label="5 étoiles sur 5">★★★★★</span>
+          </div>
+          <div class="review__text">
+            <blockquote class="review__quote is-active">
+              J’ai été accompagnée par Cendrine pour la vente de mon bien et je ne peux que la recommander. Elle a su être à l’écoute, de très bon conseil et toujours disponible tout au long du processus<span class="only-desktop">. Son professionnalisme, sa connaissance du marché et son approche humaine ont vraiment fait la différence. Une expérience sereine et efficace !</span><span class="only-mobile">&nbsp;!</span>
+            </blockquote>
+            <blockquote class="review__quote">
+              J’ai eu la chance d’être accompagnée par Cendrine dans mon projet immobilier et je suis ravie de cette expérience. Elle a été présente à chaque étape, toujours réactive, à l’écoute et de très bon conseil<span class="only-desktop">. Son sérieux, sa transparence et sa gentillesse m’ont permis d’avancer en toute confiance. Un accompagnement de qualité que je recommande sans hésiter !</span><span class="only-mobile">&nbsp;!</span>
+            </blockquote>
+          </div>
+        </article>
+      </div>
+
+      <div class="reviews__photo"></div>
+    </section>
+
+    <!-- ========== NOS BIENS À L'AFFICHE (identique sur toutes les pages ; les annonces sont dans homepage/js/annonces.js) ========== -->
+    <section class="annonces" aria-label="Nos biens à l'affiche">
+      <h2 class="annonces__title">À l’affiche</h2>
+
+      <div class="annonces__stage">
+        <div class="annonces__track"></div>
+        <div class="annonces__card"></div>
+      </div>
+
+      <a class="annonces__all" href="https://www.immonot.com/immobilier-notaire/office/OFFI0000012507/annonces-immobilieres-notaire-selarl-ht-o-notaires-et-conseils-angers-haye-texier.html" target="_blank" rel="noopener noreferrer">
+        Voir tous nos biens
+        <svg viewBox="0 0 70 14" aria-hidden="true"><path d="M0 7h66M60 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>
+      </a>
+    </section>
+
+    <!-- ========== 7. PARTENAIRES ========== -->
+    <section class="partners">
+      <div class="partners__intro">
+        <h2 class="partners__title">Mes partenaires<br>privilégiés</h2>
+        <p class="partners__text">Un réseau de confiance, choisis pour leur expertise, pour vous accompagner à chaque étape de votre projet immobilier.</p>
+      </div>
+      <div class="partners__logos">
+        <img src="../logo/partenaires/web/immonot.png" alt="Immonot Pro" width="600" height="197" style="--logo: 242">
+        <img src="../logo/partenaires/web/insulae.png" alt="Insulaé, construction, rénovation, extension" width="600" height="244" style="--logo: 213">
+        <img src="../logo/partenaires/web/adn-controles.png" alt="ADN Contrôles, diagnostics immobiliers" width="600" height="144" style="--logo: 235">
+        <img src="../logo/partenaires/web/hto-notaires.png" alt="HT&amp;O, notaires et conseils" width="579" height="303" style="--logo: 205">
+        <img src="../logo/partenaires/web/finance-conseil.png" alt="Finance Conseil" width="351" height="136" style="--logo: 199">
+        <img src="../logo/partenaires/web/kave-home.png" alt="Kave Home" width="600" height="199" style="--logo: 205">
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <img class="footer__logo" src="../logo/logocendrine_blanc-07.svg" alt="Cendrine Deverre – Immobilier sur-mesure">
+
+    <div class="footer__cols">
+      <div class="footer__col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="../acheter/index.html">Acheter</a></li>
+          <li><a href="../contact/index.html">Vendre</a></li>
+           <li><a href="../contact/index.html">Estimer</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+33664799608">Téléphone</a></li>
+          <li><a href="mailto:deverre.cendrine@gmail.com">Mail</a></li>
+          <li><a href="https://www.linkedin.com/in/cendrine-deverre-14563111a/" target="_blank" rel="noopener noreferrer">Linkedin</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Rendez-vous</h3>
+        <address><a class="footer__map" href="https://www.google.com/maps/search/?api=1&amp;query=14+quai+des+Carmes%2C+49100+Angers" target="_blank" rel="noopener noreferrer" title="Voir l’adresse sur Google Maps">14 quai des Carmes, 49100 Angers</a><br>Lun. - Ven. 8h - 19h<br>Samedi sur rdv.</address>
+      </div>
+    </div>
+
+    <p class="footer__legal">Cendrine Deverre Immobilier <span class="footer__copy">©</span> Tous droits réservés</p>
+    <a class="footer__mentions" href="../mentions-legales/index.html">Mentions légales</a>
+  </footer>
+
+  <script src="../homepage/js/header.js"></script>
+  <script src="../homepage/js/values.js"></script>
+  <script src="../homepage/js/reviews.js"></script>
+  <script src="../homepage/js/phone.js"></script>
+  <script src="../homepage/js/annonces.js"></script>
+</body>
+</html>
