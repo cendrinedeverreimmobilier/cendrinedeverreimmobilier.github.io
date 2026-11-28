@@ -381,12 +381,12 @@
   .page-acheter .band::before { background-size: cover; background-position: center 60%; }
 
   /* espacements des rubriques communes : mêmes valeurs que sur la maquette mobile */
-  .page-acheter .values { height: auto; padding-top: calc(81 * var(--m)); }
-  .page-acheter .marquee { height: calc(249 * var(--m)); }
+  .page-acheter .values { height: auto; padding-top: calc(195 * var(--m)); }
+  .page-acheter .marquee { height: calc(490 * var(--m)); }
   .page-acheter .partners { margin: var(--espace) 0; }
   .page-acheter .reviews { margin: 0 0 var(--espace); }
-  .page-acheter .footer { height: calc(739 * var(--m)); }
-  .page-acheter .contact__title { font-size: calc(61.8 * var(--m)); }
+  .page-acheter .footer { height: calc(1111 * var(--m)); }
+  .page-acheter .contact__title { font-size: var(--titre); line-height: var(--titre-ligne); text-wrap: balance; }
 
   /* maquette mobile V3 : de l'air entre le formulaire et « À l'affiche », puis la photo suit de près */
   .page-acheter .annonces { margin-top: var(--espace); }
@@ -395,7 +395,7 @@
   /* sélecteur Vendre / Acheter : photo de la même hauteur que sur l'accueil,
      pour que le bouton soit exactement à la même place ; le titre est descendu
      pour ne pas le coller (réglages communs aux pages Acheter et Contact) */
-  .contact .contact__photo { height: calc(545 * var(--m)); }
+  .contact .contact__photo { height: calc(1070 * var(--m)); }
   .contact .switch { flex: none; align-self: center; }
   .contact .contact__side { padding-top: calc(100 * var(--m)); }
 

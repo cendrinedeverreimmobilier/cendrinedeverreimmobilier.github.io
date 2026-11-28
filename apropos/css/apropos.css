@@ -137,17 +137,21 @@
 
   /* ---------- photo pleine largeur ---------- */
   .about--page { position: relative; flex-direction: column; align-items: stretch; padding: 0 0 var(--espace); }
-  .about--page .about__photo-wrap { width: 100%; height: calc(773 * var(--m)); }
+  .about--page .about__photo-wrap { overflow: hidden; width: 100%; height: calc(773 * var(--m)); }
   .about--page .about__photo {
     width: calc(1624 * var(--m));
     height: auto;
     max-width: none;
     margin: calc(-282 * var(--m)) 0 0 calc(-100 * var(--m));
-    transform: none;
+    clip-path: none;           /* le cadre, ici, c'est le bloc qui entoure la photo */
+    object-fit: fill;
+    transform-origin: calc(850 * var(--m)) calc(668 * var(--m));
+    transform: scale(var(--z, 1));
+    transition: none;
   }
 
   /* ---------- nom et texte ---------- */
-  .about--page .about__content { position: static; isolation: auto; width: 100%; height: auto; margin: 0; padding: 0; }
+  .about--page .about__content { position: static; isolation: auto; align-items: center; width: 100%; height: auto; margin: 0; padding: 0; text-align: center; }
   .about--page .about__content::before { display: none; }
   .about--page .about__heading { transform: none; }
   .about--page .about__title { margin-top: calc(86 * var(--m)); }
@@ -189,13 +193,13 @@
   /* ---------- rubriques communes ---------- */
   .band { height: calc(810 * var(--m)); }
   .band::before { background-size: cover; background-position: center; transform: none; }
-  .band__text { margin: 0; font-size: calc(62.2 * var(--m)); line-height: calc(76 * var(--m)); white-space: nowrap; }
+  .band__text { margin: 0; font-size: var(--titre); line-height: calc(91 * var(--m)); white-space: nowrap; }
   .page-apropos .reviews__photo::before { background-size: cover; background-position: center 40%; }
-  .page-apropos .values { height: auto; padding-top: calc(81 * var(--m)); }
-  .page-apropos .marquee { height: calc(249 * var(--m)); }
+  .page-apropos .values { height: auto; padding-top: calc(195 * var(--m)); }
+  .page-apropos .marquee { height: calc(490 * var(--m)); }
   .page-apropos .partners { margin: 0 0 var(--espace); }
   .page-apropos .reviews { margin: 0 0 var(--espace); }
-  .page-apropos .footer { height: calc(739 * var(--m)); }
+  .page-apropos .footer { height: calc(1111 * var(--m)); }
 
   /* ---------- ordre des rubriques : la maquette montre présentation,
      « À l'affiche » puis la citation ; la suite reprend l'ordre de l'accueil mobile ---------- */
@@ -204,8 +208,8 @@
   .page-apropos .annonces { order: 2; }
   .page-apropos .network  { order: 3; }
   .page-apropos .values   { order: 4; }
-  .page-apropos .partners { order: 5; }
-  .page-apropos .reviews  { order: 6; }
+  .page-apropos .reviews  { order: 5; }
+  .page-apropos .partners { order: 6; }
   .page-apropos .marquee  { order: 7; }
   .page-apropos .band     { order: 8; }
 }
