@@ -1311,7 +1311,7 @@ html.intro-active { overflow: hidden; }
   .search { justify-content: flex-start; height: calc(639 * var(--m)); padding-top: calc(141 * var(--m)); }
   .search--estimation { padding-top: calc(215 * var(--m)); }
   .search--estimation .search__button { margin-top: calc(27 * var(--m)); }
-  .search__title { margin: 0; font-size: var(--titre); line-height: var(--titre-ligne); white-space: nowrap; }
+  .search__title { margin: 0; font-size: var(--titre); line-height: var(--titre-ligne); text-align: center; white-space: nowrap; }
   .search__button {
     width: calc(540 * var(--m));
     height: calc(81 * var(--m));
