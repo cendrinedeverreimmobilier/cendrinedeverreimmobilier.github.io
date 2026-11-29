@@ -13,7 +13,7 @@
   var piste = null;
 
   var DUREE_MOTS = 150;     // secondes : voir « .marquee__track » dans le CSS
-  var RATIO_MOTS = 150;     // largeur d'une série de mots ÷ taille des lettres (pages sans bandeau de mots)
+  var RATIO_MOTS = 147.1;   // largeur d'une série de mots ÷ taille des lettres (bandeau non affiché sur mobile)
 
   // vitesse du bandeau de mots-clés, en pixels par seconde
   function vitesse() {

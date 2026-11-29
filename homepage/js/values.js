@@ -25,12 +25,12 @@
 
   // largeur d'une série de mots-clés divisée par la taille des lettres
   // (permet de calculer la même vitesse sur les pages sans bandeau de mots)
-  var RATIO_PAR_DEFAUT = 150;
+  var RATIO_PAR_DEFAUT = 147.1;
 
   function speed() {
     var span = document.querySelector('.marquee__track span');
     if (span && span.offsetWidth) return span.offsetWidth / DUREE_MOTS;
-    LARGEUR_MOTS = RATIO_PAR_DEFAUT * (32 * window.innerWidth / 1500);
+    LARGEUR_MOTS = RATIO_PAR_DEFAUT * (35 * window.innerWidth / 1500);
     return LARGEUR_MOTS / DUREE_MOTS;
   }
 

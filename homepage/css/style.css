@@ -73,7 +73,7 @@ h1, h2, p, blockquote { margin: 0; font-weight: 400; }
 
 .only-mobile { display: none; }
 /* éléments qui n'existent que sur mobile */
-.hero__tagline, .switch, .about__text--mobile, .about__more { display: none; }
+.projet, .hero__tagline, .switch, .about__text--mobile, .about__more { display: none; }
 .values__track { display: contents; }
 .value--copy { display: none; }
 .br-m { display: none; }
@@ -1411,8 +1411,41 @@ html.intro-active { overflow: hidden; }
   }
 
   /* ---------- mots-clés ---------- */
-  .marquee { height: calc(490 * var(--m)); padding-top: 0; }
+  .marquee { display: none; }   /* pas de bandeau sur mobile : le bloc « projet » le remplace */
   .marquee__track span { font-size: calc(35 * var(--m)); }
+
+  /* ---------- « Un projet immobilier en tête ? » (mobile uniquement) ---------- */
+  .projet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    width: calc(1204 * var(--m));
+    height: calc(597 * var(--m));
+    margin: var(--espace) auto;
+    padding-top: calc(158 * var(--m));
+    border-radius: calc(50 * var(--m));
+    background: #eeeeee;
+    text-align: center;
+  }
+  .projet__title { margin: 0; color: var(--brun); font-size: var(--titre); font-weight: 400; line-height: calc(87 * var(--m)); }
+  .projet__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(540 * var(--m));
+    height: calc(81 * var(--m));
+    margin-top: calc(54 * var(--m));
+    border-radius: calc(18 * var(--m));
+    background: var(--brun);
+    color: var(--blanc);
+    font-size: calc(33 * var(--m));
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
 
   /* ---------- bandeau photo « Des lieux singuliers » ---------- */
   .band { height: calc(810 * var(--m)); }
@@ -1472,7 +1505,7 @@ html.intro-active { overflow: hidden; }
   .page-accueil .reviews    { order: 8; margin-top: var(--espace); }
   .page-accueil .partners   { order: 9; margin-top: 0; }
   .page-accueil .search--estimation { order: 10; }
-  .page-accueil .marquee    { order: 11; }
+  .page-accueil .projet     { order: 11; }
   .page-accueil .band       { order: 12; }
 }
 
