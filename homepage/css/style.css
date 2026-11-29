@@ -1560,3 +1560,16 @@ html.intro-active { overflow: hidden; }
     transition-delay: calc(var(--i, 0) * 0.14s);
   }
 }
+
+/* ---------- « Immobilier sur-mesure » : fondu léger à chaque arrivée sur l'accueil (mobile) ----------
+   Il démarre 1 s après que l'accueil est visible. À la première visite, la page d'intro
+   (2 s + 0,9 s de fondu) passe d'abord : on attend donc 2,9 s de plus.
+   Quand on revient avec le bouton « retour », js/intro.js relance l'animation. */
+@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+  .hero__tagline { opacity: 0; animation: tagline-fondu 1.8s ease 3.9s forwards; }
+  html.intro-vue .hero__tagline { animation-delay: 1s; }
+}
+@keyframes tagline-fondu {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

@@ -11,6 +11,18 @@
    ferme l'onglet / le navigateur puis revient, mais pas quand il revient
    sur l'accueil depuis une autre page du site.
    ===================================================================== */
+/* Retour sur l'accueil avec le bouton « retour » : certains navigateurs réaffichent la page
+   telle quelle, sans la recharger. On relance alors le fondu de « Immobilier sur-mesure ». */
+window.addEventListener('pageshow', function (e) {
+  if (!e.persisted) return;
+  var texte = document.querySelector('.hero__tagline');
+  if (!texte) return;
+  document.documentElement.classList.add('intro-vue');   // pas d'intro cette fois : attente de 1 s
+  texte.style.animation = 'none';
+  void texte.offsetWidth;                                // oblige le navigateur à repartir de zéro
+  texte.style.animation = '';
+});
+
 (function () {
   var intro = document.querySelector('.intro');
   if (!intro) return;
