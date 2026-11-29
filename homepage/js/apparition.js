@@ -1,6 +1,6 @@
 /* =====================================================================
-   APPARITION DES TEXTES AU DÉFILEMENT (effet visible sur mobile)
-   La citation et « Un projet immobilier en tête ? » apparaissent en fondu,
+   APPARITION DES TEXTES AU DÉFILEMENT (mobile et ordinateur)
+   La citation et (sur mobile) « Un projet immobilier en tête ? » apparaissent en fondu,
    en remontant légèrement, ligne après ligne, quand le bloc arrive à l'écran.
    L'animation joue une seule fois. Les réglages (durée, décalage) sont dans
    homepage/css/style.css. Sans JavaScript, les textes restent visibles.
