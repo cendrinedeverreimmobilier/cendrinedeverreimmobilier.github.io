@@ -1490,8 +1490,8 @@ html.intro-active { overflow: hidden; }
   /* ---------- accueil : cadrages des photos et ordre des rubriques de la maquette ---------- */
   .page-accueil .faq__photo::before { background-image: url("../../images/piece4.webp"); background-size: 100% auto; background-position: 0 calc(-212 * var(--m)); }
   /* « Confiez-moi votre recherche » : bloc plus haut, photo moins zoomée (mesures prises sur la maquette) */
-  .page-accueil .search:not(.search--estimation) { height: calc(926 * var(--m)); padding-top: calc(319 * var(--m)); }
-  .page-accueil .search:not(.search--estimation)::before { background-size: calc(3236 * var(--m)) auto; background-position: calc(-868 * var(--m)) calc(-305 * var(--m)); }
+  .page-accueil .search:not(.search--estimation) { height: calc(1185 * var(--m)); padding-top: calc(448 * var(--m)); }
+  .page-accueil .search:not(.search--estimation)::before { background-size: calc(3236 * var(--m)) auto; background-position: calc(-844 * var(--m)) calc(-161 * var(--m)); }
   .page-accueil .search--estimation::before { background-size: calc(4184 * var(--m)) auto; background-position: calc(-1352 * var(--m)) calc(-626 * var(--m)); }
   .page-accueil .reviews__photo::before { background-size: calc(713 * var(--m)) auto; background-position: calc(-42 * var(--m)) calc(-98 * var(--m)); }
   .page-accueil .band::before { background-size: calc(1544 * var(--m)) auto; background-position: calc(-27 * var(--m)) calc(-448 * var(--m)); }
