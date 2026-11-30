@@ -1414,28 +1414,45 @@ html.intro-active { overflow: hidden; }
   .marquee { display: none; }   /* pas de bandeau sur mobile : le bloc « projet » le remplace */
   .marquee__track span { font-size: calc(35 * var(--m)); }
 
-  /* ---------- « Un projet immobilier en tête ? » (mobile uniquement) ---------- */
+  /* ---------- cartes « projet » : photo + texte (mobile uniquement) ----------
+     --rencontre : « Et si on parlait de votre projet ? » (accueil, À propos, Acheter)
+     --experience : « + de 20 ans d'expérience… » (accueil, entre la FAQ et « Confiez-moi » ; Contact, sous la citation) */
   .projet {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    box-sizing: border-box;
     width: calc(1204 * var(--m));
-    height: calc(597 * var(--m));
     margin: var(--espace) auto;
-    padding-top: calc(158 * var(--m));
+    overflow: hidden;
     border-radius: calc(50 * var(--m));
     background: #eeeeee;
     text-align: center;
   }
-  .projet__title { margin: 0; color: var(--brun); font-size: var(--titre); font-weight: 400; line-height: calc(87 * var(--m)); }
+  .projet__photo { height: calc(1405 * var(--m)); background-repeat: no-repeat; }
+  .projet--rencontre .projet__photo { background-image: url("../../images/portrait_5.webp"); background-size: calc(1255 * var(--m)) auto; background-position: calc(-12 * var(--m)) calc(-168 * var(--m)); }
+  .projet--experience .projet__photo { background-image: url("../../images/portrait_3.webp"); background-size: calc(1311 * var(--m)) auto; background-position: calc(-30 * var(--m)) calc(-276 * var(--m)); }
+  .projet__texte { position: relative; display: flex; flex-direction: column; align-items: center; height: calc(659 * var(--m)); }
+  .projet__title { margin: 0; padding-top: calc(178 * var(--m)); color: var(--brun); font-size: var(--titre); font-weight: 400; line-height: calc(89 * var(--m)); }
+  .projet--experience .projet__title { padding-top: calc(118 * var(--m)); line-height: calc(91 * var(--m)); }
+  /* le grand « + » est dessiné (deux barres), le caractère reste lu par les lecteurs d'écran */
+  .projet__plus {
+    display: inline-block;
+    width: calc(76 * var(--m));
+    height: calc(76 * var(--m));
+    background: linear-gradient(var(--brun), var(--brun)) center / 100% calc(19 * var(--m)) no-repeat,
+                linear-gradient(var(--brun), var(--brun)) center / calc(19 * var(--m)) 100% no-repeat;
+    color: transparent;
+    font-size: 1px;
+    overflow: hidden;
+  }
   .projet__cta {
     display: flex;
     align-items: center;
     justify-content: center;
+    position: absolute;
+    top: calc(449 * var(--m));
+    left: calc((100% - 540 * var(--m)) / 2);
     width: calc(540 * var(--m));
     height: calc(81 * var(--m));
-    margin-top: calc(54 * var(--m));
     border-radius: calc(18 * var(--m));
     background: var(--brun);
     color: var(--blanc);
@@ -1503,12 +1520,13 @@ html.intro-active { overflow: hidden; }
   .page-accueil .network    { order: 4; }
   .page-accueil .values     { order: 5; }
   .page-accueil .faq        { order: 6; }
-  .page-accueil .search:not(.search--estimation) { order: 7; }
-  .page-accueil .reviews    { order: 8; margin-top: var(--espace); }
-  .page-accueil .partners   { order: 9; margin-top: 0; }
-  .page-accueil .search--estimation { order: 10; }
-  .page-accueil .projet     { order: 11; }
-  .page-accueil .band       { order: 12; }
+  .page-accueil .projet--experience { order: 7; margin-top: 0; }   /* la FAQ apporte déjà l’espace */
+  .page-accueil .search:not(.search--estimation) { order: 8; }
+  .page-accueil .reviews    { order: 9; margin-top: var(--espace); }
+  .page-accueil .partners   { order: 10; margin-top: 0; }
+  .page-accueil .search--estimation { order: 11; }
+  .page-accueil .projet--rencontre { order: 12; }
+  .page-accueil .band       { order: 13; }
 }
 
 /* écran tactile : pas de survol possible, les photos gardent leur cadrage exact */
@@ -1524,11 +1542,76 @@ html.intro-active { overflow: hidden; }
   .switch__thumb, .switch__option, .hero__nav, .review::before { transition: none; }
 }
 
+/* ---------- carte « + de 20 ans d'expérience » sur ordinateur (accueil, avant « Estimez votre bien ») ----------
+   Texte à gauche, photo à droite. Sur mobile, la même carte est mise en forme plus haut. */
+@media (min-width: 821px) {
+  .page-accueil .projet--experience {
+    display: grid;
+    grid-template-columns: calc(782 * var(--u)) calc(978 * var(--u));
+    width: calc(1760 * var(--u));
+    height: calc(897 * var(--u));
+    margin: 0 auto calc(120 * var(--u));
+    overflow: hidden;
+    border-radius: calc(38 * var(--u));
+    background: #eeeeee;
+    text-align: center;
+  }
+  .page-accueil .projet--experience .projet__photo {
+    order: 2;
+    background: url("../../images/portrait_3.webp") 0 calc(-385 * var(--u)) / 100% auto no-repeat;
+  }
+  .projet--experience .projet__texte { position: relative; }
+  .projet--experience .projet__title {
+    margin: 0;
+    padding-top: calc(162 * var(--u));
+    color: var(--brun);
+    font-size: calc(65.5 * var(--u));
+    font-weight: 400;
+    line-height: calc(72 * var(--u));
+  }
+  .projet--experience .projet__title .ligne { display: block; }
+  .projet--experience .projet__title .ligne--suite { margin-top: calc(72 * var(--u)); }
+  .projet--experience .projet__bout { display: inline-block; }
+  .projet--experience .projet__plus {
+    position: relative;
+    top: calc(9 * var(--u));
+    display: inline-block;
+    width: calc(60 * var(--u));
+    height: calc(60 * var(--u));
+    overflow: hidden;
+    background: linear-gradient(var(--brun), var(--brun)) center / 100% calc(15 * var(--u)) no-repeat,
+                linear-gradient(var(--brun), var(--brun)) center / calc(15 * var(--u)) 100% no-repeat;
+    color: transparent;
+    font-size: 1px;
+  }
+  .projet--experience .projet__cta {
+    position: absolute;
+    top: calc(699 * var(--u));
+    left: calc((100% - 421 * var(--u)) / 2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(421 * var(--u));
+    height: calc(63 * var(--u));
+    border-radius: calc(14 * var(--u));
+    background: var(--brun);
+    color: var(--blanc);
+    font-size: calc(26 * var(--u));
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+}
+
 /* ---------- apparition des textes au défilement (classes ajoutées par js/apparition.js) ----------
    Chaque élément marqué data-anim démarre un peu plus bas et invisible.
    --i = son rang : il règle le décalage entre une ligne et la suivante. */
 @media (max-width: 820px) {
   .ligne { display: block; }
+  .projet__bout { display: inline-block; }
+  .projet--experience .anime.est-visible [data-anim][data-anim] { transition-delay: calc(var(--im, 0) * 0.14s); }
 }
 @media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
   .anime [data-anim][data-anim] {

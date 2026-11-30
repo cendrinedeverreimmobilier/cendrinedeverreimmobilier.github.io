@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cendrine Deverre – Immobilier sur-mesure</title>
-  <link rel="stylesheet" href="css/style.css?v=20261129f">
+  <link rel="stylesheet" href="css/style.css?v=20261130c">
   <!-- Intro déjà vue pendant cette visite ? Alors on la cache tout de suite (avant l'affichage de la page) -->
   <script>
     try { if (sessionStorage.getItem('introVue')) document.documentElement.classList.add('intro-vue'); } catch (e) {}
@@ -155,9 +155,12 @@
     </div>
 
     <!-- ========== « UN PROJET IMMOBILIER » (mobile uniquement, à la place du bandeau de mots-clés) ========== -->
-    <section class="projet">
-      <h2 class="projet__title"><span class="ligne" data-anim style="--i:0">Un projet immobilier</span> <span class="ligne" data-anim style="--i:1">en tête ?</span></h2>
-      <a href="../contact/index.html" class="projet__cta" data-anim style="--i:3">Rencontrons-nous</a>
+    <section class="projet projet--rencontre">
+      <div class="projet__photo" role="img" aria-label="Cendrine Deverre, souriante, les bras croisés"></div>
+      <div class="projet__texte">
+        <h2 class="projet__title"><span class="ligne" data-anim style="--i:0">Et si on parlait</span> <span class="ligne" data-anim style="--i:1">de votre projet ?</span></h2>
+        <a href="../contact/index.html" class="projet__cta" data-anim style="--i:3">Rencontrons-nous</a>
+      </div>
     </section>
 
 
@@ -235,6 +238,14 @@
       </article>
     </section>
 
+    <section class="projet projet--experience">
+      <div class="projet__photo" role="img" aria-label="Cendrine Deverre, les bras croisés"></div>
+      <div class="projet__texte">
+        <h2 class="projet__title"><span class="ligne" data-anim style="--i:0;--im:0"><span class="projet__plus">+</span> de 20 ans</span> <span class="ligne"><span class="projet__bout" data-anim style="--i:1;--im:1">d’expérience</span> <br class="br-d"><span class="projet__bout" data-anim style="--i:2;--im:1">à vos côtés…</span></span> <span class="ligne ligne--suite"><span class="projet__bout" data-anim style="--i:4;--im:2">Et si c’était</span> <br class="br-d"><span class="projet__bout" data-anim style="--i:5;--im:2">à votre tour&nbsp;?</span></span></h2>
+        <a href="https://www.immonot.com/immobilier-notaire/office/OFFI0000012507/annonces-immobilieres-notaire-selarl-ht-o-notaires-et-conseils-angers-haye-texier.html" class="projet__cta" data-anim style="--i:7;--im:4" target="_blank" rel="noopener noreferrer">Découvrir les biens</a>
+      </div>
+    </section>
+
     <!-- ========== 9. ESTIMATION ========== -->
     <section class="search search--estimation">
       <h2 class="search__title">Estimez votre bien</h2>
@@ -297,15 +308,15 @@
     <a class="footer__mentions" href="../mentions-legales/index.html">Mentions légales</a>
   </footer>
 
-  <script src="js/intro.js?v=20261129f"></script>
-  <script src="js/header.js?v=20261129f"></script>
-  <script src="js/switch.js?v=20261129f"></script>
-  <script src="js/values.js?v=20261129f"></script>
-  <script src="js/faq.js?v=20261129f"></script>
-  <script src="js/reviews.js?v=20261129f"></script>
-  <script src="js/phone.js?v=20261129f"></script>
-  <script src="js/annonces.js?v=20261129f"></script>
-  <script src="js/partners.js?v=20261129f"></script>
-  <script src="js/apparition.js?v=20261129f"></script>
+  <script src="js/intro.js?v=20261130c"></script>
+  <script src="js/header.js?v=20261130c"></script>
+  <script src="js/switch.js?v=20261130c"></script>
+  <script src="js/values.js?v=20261130c"></script>
+  <script src="js/faq.js?v=20261130c"></script>
+  <script src="js/reviews.js?v=20261130c"></script>
+  <script src="js/phone.js?v=20261130c"></script>
+  <script src="js/annonces.js?v=20261130c"></script>
+  <script src="js/partners.js?v=20261130c"></script>
+  <script src="js/apparition.js?v=20261130c"></script>
 </body>
 </html>
