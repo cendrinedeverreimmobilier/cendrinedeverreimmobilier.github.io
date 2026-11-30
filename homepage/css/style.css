@@ -1428,7 +1428,7 @@ html.intro-active { overflow: hidden; }
     text-align: center;
   }
   .projet__photo { height: calc(1405 * var(--m)); background-repeat: no-repeat; }
-  .projet--rencontre .projet__photo { background-image: url("../../images/portrait_5.webp"); background-size: calc(1255 * var(--m)) auto; background-position: calc(-12 * var(--m)) calc(-168 * var(--m)); }
+  .projet--rencontre .projet__photo { background-image: url("../../images/portrait_5.webp"); background-size: calc(1406 * var(--m)) auto; background-position: calc(-13 * var(--m)) calc(-417 * var(--m)); }
   .projet--experience .projet__photo { background-image: url("../../images/portrait_3.webp"); background-size: calc(1311 * var(--m)) auto; background-position: calc(-30 * var(--m)) calc(-276 * var(--m)); }
   .projet__texte { position: relative; display: flex; flex-direction: column; align-items: center; height: calc(659 * var(--m)); }
   .projet__title { margin: 0; padding-top: calc(178 * var(--m)); color: var(--brun); font-size: var(--titre); font-weight: 400; line-height: calc(89 * var(--m)); }
