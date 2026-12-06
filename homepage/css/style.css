@@ -268,6 +268,7 @@ html.intro-active { overflow: hidden; }
   object-fit: cover;
   object-position: center 70%;
 }
+.page-accueil .about__photo { object-position: center 20%; }
 
 .about__content {
   display: flex;
@@ -1150,6 +1151,13 @@ html.intro-active { overflow: hidden; }
     object-fit: cover;
     clip-path: inset(calc(184 * var(--m)) calc(73 * var(--m)) calc(44.5 * var(--m)) calc(51 * var(--m)));   /* seul le cadre est visible */
   }
+  /* accueil : photo portrait_10 (cadrage mesuré sur la maquette : 692,7 × 1000 dont 587 × 919 visibles) */
+  .page-accueil .about__photo {
+    width: calc(692.7 * var(--m));
+    height: calc(1000 * var(--m));
+    margin: calc(-14.9 * var(--m)) calc(-52.8 * var(--m)) calc(-66.1 * var(--m)) calc(-52.9 * var(--m));
+    clip-path: inset(calc(14.9 * var(--m)) calc(52.8 * var(--m)) calc(66.1 * var(--m)) calc(52.9 * var(--m)));
+  }
   .about__content {
     flex: none;
     align-items: flex-start;
@@ -1428,7 +1436,7 @@ html.intro-active { overflow: hidden; }
     text-align: center;
   }
   .projet__photo { height: calc(1405 * var(--m)); background-repeat: no-repeat; }
-  .projet--rencontre .projet__photo { background-image: url("../../images/portrait_5.webp"); background-size: calc(1406 * var(--m)) auto; background-position: calc(-13 * var(--m)) calc(-417 * var(--m)); }
+  .projet--rencontre .projet__photo { background-image: url("../../images/portrait_1.webp"); background-size: calc(1222 * var(--m)) auto; background-position: calc(-8 * var(--m)) calc(-399 * var(--m)); }
   .projet--experience .projet__photo { background-image: url("../../images/portrait_3.webp"); background-size: calc(1311 * var(--m)) auto; background-position: calc(-30 * var(--m)) calc(-276 * var(--m)); }
   .projet__texte { position: relative; display: flex; flex-direction: column; align-items: center; height: calc(659 * var(--m)); }
   .projet__title { margin: 0; padding-top: calc(178 * var(--m)); color: var(--brun); font-size: var(--titre); font-weight: 400; line-height: calc(89 * var(--m)); }
@@ -1510,7 +1518,17 @@ html.intro-active { overflow: hidden; }
   .page-accueil .search:not(.search--estimation) { height: calc(1185 * var(--m)); padding-top: calc(448 * var(--m)); }
   .page-accueil .search:not(.search--estimation)::before { background-size: calc(3236 * var(--m)) auto; background-position: calc(-844 * var(--m)) calc(-161 * var(--m)); }
   .page-accueil .search--estimation::before { background-size: calc(4184 * var(--m)) auto; background-position: calc(-1352 * var(--m)) calc(-626 * var(--m)); }
-  .page-accueil .reviews__photo::before { background-size: calc(713 * var(--m)) auto; background-position: calc(-42 * var(--m)) calc(-98 * var(--m)); }
+  /* avis : deux photos qui alternent en fondu (5 s chacune), cadrages mesurés sur la maquette */
+  .page-accueil .reviews__photo::before { background-image: url("../../images/portrait_8.webp"); background-size: calc(639 * var(--m)) auto; background-position: calc(-31 * var(--m)) calc(-9 * var(--m)); }
+  .page-accueil .reviews__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: url("../../images/portrait_9.webp") calc(-2 * var(--m)) calc(-130 * var(--m)) / calc(590.5 * var(--m)) auto no-repeat;
+    opacity: 0;
+    animation: avis-fondu 10s ease-in-out infinite;
+  }
   .page-accueil .band::before { background-size: calc(1544 * var(--m)) auto; background-position: calc(-27 * var(--m)) calc(-448 * var(--m)); }
 
   .page-accueil main { display: flex; flex-direction: column; }
@@ -1536,7 +1554,14 @@ html.intro-active { overflow: hidden; }
   .page-contact .band::before { transform: none; }
 }
 
+@keyframes avis-fondu {
+  0%, 40% { opacity: 0; }
+  50%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 @media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  .page-accueil .reviews__photo::after { animation: none; }
   .values__track, .partners__track { animation: none; }
   .values, .partners__logos { overflow-x: auto; }
   .switch__thumb, .switch__option, .hero__nav, .review::before { transition: none; }
@@ -1558,7 +1583,7 @@ html.intro-active { overflow: hidden; }
   }
   .page-accueil .projet--experience .projet__photo {
     order: 2;
-    background: url("../../images/portrait_3.webp") 0 calc(-385 * var(--u)) / 100% auto no-repeat;
+    background: url("../../images/portrait_8.webp") center 40% / cover no-repeat;
   }
   .projet--experience .projet__texte { position: relative; }
   .projet--experience .projet__title {
