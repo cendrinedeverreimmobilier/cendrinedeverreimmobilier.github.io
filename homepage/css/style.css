@@ -1435,8 +1435,8 @@ html.intro-active { overflow: hidden; }
     background: #eeeeee;
     text-align: center;
   }
-  /* les deux cartes alternent en fondu (5 s chacune) entre portrait_1 et portrait_5 ;
-     la carte « 20 ans » est décalée de 5 s : quand l'une montre une photo, l'autre montre l'autre */
+  /* les deux cartes alternent en fondu entre portrait_1 et portrait_5 : « Et si on parlait » toutes
+     les 5 s, « + de 20 ans » toutes les 8 s ou au toucher (homepage/js/cartes.js) */
   .projet__photo { position: relative; height: calc(1405 * var(--m)); }
   .projet__photo::before, .projet__photo::after {
     content: "";
@@ -1450,10 +1450,15 @@ html.intro-active { overflow: hidden; }
     opacity: 0;
     animation: avis-fondu 10s ease-in-out infinite;
   }
-  .projet--experience .projet__photo::after { animation-delay: -5s; }
+  .projet--experience .projet__photo { cursor: pointer; }
+  .projet--experience .projet__photo::after { animation: none; transition: opacity 0.9s ease-in-out; }
+  .projet--experience .projet__photo.est-alternee::after { opacity: 1; }
   /* « Estimation offerte » : une seule photo (cadrage mesuré sur la maquette) */
   .projet--offerte .projet__photo::before { background-image: url("../../images/piece_15.webp"); background-size: calc(1234 * var(--m)) auto; background-position: calc(-16 * var(--m)) calc(-51 * var(--m)); }
   .projet--offerte .projet__photo::after { content: none; }
+  .projet--offerte .projet__photo { overflow: hidden; }
+  .projet--offerte .projet__photo.a-dezoomer::before { transform: scale(1.18); transition: transform 3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  .projet--offerte .projet__photo.est-dezoomee::before { transform: scale(1); }
   .projet__texte { position: relative; display: flex; flex-direction: column; align-items: center; height: calc(659 * var(--m)); }
   .projet__title { margin: 0; padding-top: calc(178 * var(--m)); color: var(--brun); font-size: var(--titre); font-weight: 400; line-height: calc(89 * var(--m)); }
   .projet--experience .projet__title { padding-top: calc(118 * var(--m)); line-height: calc(91 * var(--m)); }
@@ -1573,12 +1578,6 @@ html.intro-active { overflow: hidden; }
   .page-contact .band::before { transform: none; }
 }
 
-@keyframes carte-fondu {
-  0%, 37% { opacity: 0; }
-  50%, 87% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
 @keyframes avis-fondu {
   0%, 40% { opacity: 0; }
   50%, 90% { opacity: 1; }
@@ -1606,8 +1605,8 @@ html.intro-active { overflow: hidden; }
     background: #eeeeee;
     text-align: center;
   }
-  /* photo : portrait_8 et portrait_9 alternent en fondu (3 s chacune), dézoom au survol de la carte */
-  .page-accueil .projet--experience .projet__photo { order: 2; position: relative; overflow: hidden; }
+  /* photo : portrait_8 et portrait_9 alternent toutes les 8 s ou au clic, dézoom au survol de la carte */
+  .page-accueil .projet--experience .projet__photo { order: 2; position: relative; overflow: hidden; cursor: pointer; }
   .page-accueil .projet--experience .projet__photo::before,
   .page-accueil .projet--experience .projet__photo::after {
     content: "";
@@ -1620,8 +1619,9 @@ html.intro-active { overflow: hidden; }
   .page-accueil .projet--experience .projet__photo::after {
     background: url("../../images/portrait_9.webp") center 38% / cover no-repeat;
     opacity: 0;
-    animation: carte-fondu 6s ease-in-out infinite;
+    transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.9s ease-in-out;
   }
+  .page-accueil .projet--experience .projet__photo.est-alternee::after { opacity: 1; }
   .page-accueil .projet--experience:hover .projet__photo::before,
   .page-accueil .projet--experience:hover .projet__photo::after { transform: scale(1); }
 
@@ -1647,6 +1647,9 @@ html.intro-active { overflow: hidden; }
     transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   .page-accueil .projet--offerte:hover .projet__photo::before { transform: scale(1); }
+  /* dézoom à l'arrivée à l'écran (homepage/js/cartes.js) */
+  .page-accueil .projet--offerte .projet__photo.a-dezoomer::before { transform: scale(1.22); transition: transform 3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  .page-accueil .projet--offerte .projet__photo.est-dezoomee::before { transform: scale(1); }
   .projet--offerte .projet__texte { display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .projet--offerte .projet__title { margin: 0; color: var(--brun); font-size: calc(65.5 * var(--u)); font-weight: 400; line-height: 1.1; }
   .projet--offerte .projet__precision { margin: calc(28 * var(--u)) 0 0; color: var(--noir); font-size: calc(31 * var(--u)); line-height: calc(38 * var(--u)); }
