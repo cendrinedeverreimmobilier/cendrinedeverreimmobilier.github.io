@@ -1567,6 +1567,12 @@ html.intro-active { overflow: hidden; }
   .page-contact .band::before { transform: none; }
 }
 
+@keyframes carte-fondu {
+  0%, 37% { opacity: 0; }
+  50%, 87% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 @keyframes avis-fondu {
   0%, 40% { opacity: 0; }
   50%, 90% { opacity: 1; }
@@ -1594,10 +1600,24 @@ html.intro-active { overflow: hidden; }
     background: #eeeeee;
     text-align: center;
   }
-  .page-accueil .projet--experience .projet__photo {
-    order: 2;
-    background: url("../../images/portrait_8.webp") center 40% / cover no-repeat;
+  /* photo : portrait_8 et portrait_9 alternent en fondu (3 s chacune), dézoom au survol de la carte */
+  .page-accueil .projet--experience .projet__photo { order: 2; position: relative; overflow: hidden; }
+  .page-accueil .projet--experience .projet__photo::before,
+  .page-accueil .projet--experience .projet__photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: scale(1.06);
+    transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
+  .page-accueil .projet--experience .projet__photo::before { background: url("../../images/portrait_8.webp") center 40% / cover no-repeat; }
+  .page-accueil .projet--experience .projet__photo::after {
+    background: url("../../images/portrait_9.webp") center 38% / cover no-repeat;
+    opacity: 0;
+    animation: carte-fondu 6s ease-in-out infinite;
+  }
+  .page-accueil .projet--experience:hover .projet__photo::before,
+  .page-accueil .projet--experience:hover .projet__photo::after { transform: scale(1); }
   .projet--experience .projet__texte { position: relative; }
   .projet--experience .projet__title {
     margin: 0;
@@ -1695,4 +1715,9 @@ html.intro-active { overflow: hidden; }
 @keyframes tagline-fondu {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+@media (min-width: 821px) and (prefers-reduced-motion: reduce) {
+  .page-accueil .projet--experience .projet__photo::before,
+  .page-accueil .projet--experience .projet__photo::after { transition: none; animation: none; }
 }
