@@ -16,6 +16,8 @@ envoi-email/
 images/*.jpg
 images/*.jpeg
 images/*.png
+# sauf l'icône du site, qui doit être en ligne
+!images/favicon-192.png
 images/piece1.webp
 images/icons_perso.svg
 images/annonces_web/*.jpg
