@@ -206,7 +206,8 @@
   .page-apropos .network  { order: 3; }
   .page-apropos .values   { order: 4; }
   .page-apropos .reviews  { order: 5; }
-  .page-apropos .partners { order: 6; }
-  .page-apropos .projet   { order: 7; }
-  .page-apropos .band     { order: 8; }
+  .page-apropos .projet--offerte { order: 6; margin-top: 0; }   /* les avis apportent déjà l'espace dessus */
+  .page-apropos .partners { order: 7; }
+  .page-apropos .projet--rencontre { order: 8; }
+  .page-apropos .band     { order: 9; }
 }

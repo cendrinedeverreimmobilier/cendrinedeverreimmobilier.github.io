@@ -1559,9 +1559,9 @@ html.intro-active { overflow: hidden; }
   .page-accueil .about      { order: 2; }
   .page-accueil .annonces   { order: 3; }
   .page-accueil .network    { order: 4; }
-  .page-accueil .values     { order: 5; }
-  .page-accueil .faq        { order: 6; }
-  .page-accueil .projet--offerte { order: 7; margin-top: 0; }
+  .page-accueil .projet--offerte { order: 5; margin-bottom: 0; }   /* les icônes apportent déjà l’espace dessous */
+  .page-accueil .values     { order: 6; }
+  .page-accueil .faq        { order: 7; }
   .page-accueil .projet--experience { order: 8; margin-top: 0; }   /* la FAQ apporte déjà l’espace */
   .page-accueil .search:not(.search--estimation) { order: 9; }
   .page-accueil .reviews    { order: 10; margin-top: var(--espace); }
